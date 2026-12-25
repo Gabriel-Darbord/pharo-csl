@@ -39,10 +39,10 @@ CSLName class >> family: aFamilyName given: aGivenName [
 CSLName class >> fromDictionary: aDictionary [
 	"Read one name of CSL-JSON."
 
-	| name isTrue |
+	| new isTrue |
 	isTrue := [ :key | #( true 'true' 1 '1' ) includes: (aDictionary at: key ifAbsent: [ false ]) ].
-	name := self new.
-	name
+	new := self new.
+	new
 		family: (aDictionary at: 'family' ifAbsent: [ nil ]);
 		given: (aDictionary at: 'given' ifAbsent: [ nil ]);
 		suffix: (aDictionary at: 'suffix' ifAbsent: [ nil ]);
@@ -51,9 +51,9 @@ CSLName class >> fromDictionary: aDictionary [
 		literal: (aDictionary at: 'literal' ifAbsent: [ nil ]);
 		commaSuffix: (isTrue value: 'comma-suffix');
 		staticOrdering: (isTrue value: 'static-ordering').
-	(isTrue value: 'isInstitution') ifTrue: [ ^ self literal: name family ].
-	(name isLiteral or: [ (aDictionary at: 'parse-names' ifAbsent: [ true ]) = false ]) ifFalse: [ name parseParts ].
-	^ name
+	(isTrue value: 'isInstitution') ifTrue: [ ^ self literal: new family ].
+	(new isLiteral or: [ (aDictionary at: 'parse-names' ifAbsent: [ true ]) == false ]) ifFalse: [ new parseParts ].
+	^ new
 ]
 
 { #category : 'instance creation' }
@@ -66,6 +66,7 @@ CSLName class >> literal: aString [
 
 { #category : 'comparing' }
 CSLName >> = anObject [
+	"An organization can be given as a literal name, or as a person with nothing but a family name."
 
 	^ self species = anObject species and: [ self parts = anObject parts ]
 ]
@@ -74,6 +75,12 @@ CSLName >> = anObject [
 CSLName >> commaSuffix: aBoolean [
 
 	commaSuffix := aBoolean
+]
+
+{ #category : 'comparing' }
+CSLName >> comparisonText [
+
+	^ (' ' join: self parts) reject: [ :each | each = $. or: [ each = Character space ] ]
 ]
 
 { #category : 'parsing' }
@@ -184,11 +191,18 @@ CSLName >> isLiteral [
 
 { #category : 'parsing' }
 CSLName >> isParticle: aString [
-	"A word with a small first letter, which may follow an apostrophe. A word with a full stop is an initial."
+	"A word with a small first letter, which may follow an apostrophe."
 
 	| letter |
 	letter := aString detect: [ :each | each isLetter ] ifNone: [ ^ false ].
-	^ letter isLowercase and: [ (aString includes: $.) not and: [ (aString indexOf: letter) <= 2 ] ]
+	^ letter isLowercase and: [ (aString indexOf: letter) <= 2 ]
+]
+
+{ #category : 'comparing' }
+CSLName >> isSamePersonAs: aName [
+	"Whether the names are equal when spaces and full stops do not count, as in J. J. Doe and JJ Doe."
+
+	^ self = aName or: [ self comparisonText = aName comparisonText ]
 ]
 
 { #category : 'accessing' }
@@ -232,7 +246,7 @@ CSLName >> parseFamily [
 
 { #category : 'parsing' }
 CSLName >> parseGiven [
-	"The small words at the end of a given name are a particle that is dropped."
+	"The small words at the end of a given name are a particle that is dropped. A word with a full stop is an initial."
 
 	| words count |
 	given isEmptyOrNil ifTrue: [ ^ self ].
@@ -240,7 +254,8 @@ CSLName >> parseGiven [
 	words := given substrings: ' '.
 	count := 0.
 	words reverseDo: [ :each |
-			(count < (words size - 1) and: [ self isParticle: each ]) ifFalse: [ ^ self dropLast: count of: words ].
+			(count < (words size - 1) and: [ (self isParticle: each) and: [ (each includes: $.) not ] ]) ifFalse: [
+				^ self dropLast: count of: words ].
 			count := count + 1 ].
 	self dropLast: count of: words
 ]
@@ -293,14 +308,14 @@ CSLName >> particleSizeIn: aString [
 
 { #category : 'accessing' }
 CSLName >> parts [
+	"Answer the text of each part, which is empty when the part is missing."
 
 	^ {
-		  family.
+		  (literal ifNil: [ family ]).
 		  given.
 		  suffix.
 		  droppingParticle.
-		  nonDroppingParticle.
-		  literal }
+		  nonDroppingParticle } collect: [ :each | each ifNil: [ '' ] ]
 ]
 
 { #category : 'printing' }

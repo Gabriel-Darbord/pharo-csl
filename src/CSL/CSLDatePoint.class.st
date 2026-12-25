@@ -123,15 +123,14 @@ CSLDatePoint >> season: anInteger [
 
 { #category : 'initialization' }
 CSLDatePoint >> setYear: aYear month: aMonth day: aDay [
-	"The numbers 13 to 16 and 21 to 24 in the place of a month are seasons."
+	"The numbers 13 to 24 in the place of a month are seasons: 13, 17 and 21 are spring."
 
 	year := aYear.
 	aMonth ifNil: [ ^ self ].
 	(aMonth between: 1 and: 12) ifTrue: [
 			month := aMonth.
 			(aDay isNotNil and: [ aDay between: 1 and: 31 ]) ifTrue: [ day := aDay ] ].
-	(aMonth between: 13 and: 16) ifTrue: [ season := aMonth - 12 ].
-	(aMonth between: 21 and: 24) ifTrue: [ season := aMonth - 20 ]
+	(aMonth between: 13 and: 24) ifTrue: [ season := aMonth - 13 \\ 4 + 1 ]
 ]
 
 { #category : 'comparing' }
@@ -145,6 +144,22 @@ CSLDatePoint >> sortParts [
 					   ifTrue: [ season * 3 + 1 ]
 					   ifFalse: [ 0 ] ]).
 		  (day ifNil: [ 0 ]) }
+]
+
+{ #category : 'converting' }
+CSLDatePoint >> sortTextWith: someNames [
+	"Years before Christ are negative, so all years are moved up. A season counts for nothing, because it comes at another time in the southern half of the world."
+
+	^ String streamContents: [ :stream |
+			  stream nextPutAll: (year + 10000 printPaddedWith: $0 to: 5).
+			  #( 'month' 'day' )
+				  with: {
+						  month.
+						  day }
+				  do: [ :name :value |
+						  stream nextPutAll: (((someNames includes: name)
+								    ifTrue: [ value ifNil: [ 0 ] ]
+								    ifFalse: [ 0 ]) printPaddedWith: $0 to: 2) ] ]
 ]
 
 { #category : 'accessing' }

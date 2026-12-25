@@ -132,6 +132,12 @@ CSLDate >> isLiteral [
 ]
 
 { #category : 'testing' }
+CSLDate >> isNotEmpty [
+
+	^ self isEmpty not
+]
+
+{ #category : 'testing' }
 CSLDate >> isOpenRange [
 
 	^ end = #open
@@ -166,9 +172,9 @@ CSLDate >> printOn: aStream [
 
 	super printOn: aStream.
 	aStream nextPut: $(.
-	self isLiteral
-		ifTrue: [ aStream print: literal ]
-		ifFalse: [ aStream print: start ].
+	aStream print: (self isLiteral
+			 ifTrue: [ literal ]
+			 ifFalse: [ start ]).
 	self isOpenRange ifTrue: [ aStream << '/' ].
 	(self isRange and: [ self isOpenRange not ]) ifTrue: [
 			aStream
@@ -176,6 +182,15 @@ CSLDate >> printOn: aStream [
 				print: end ].
 	circa ifTrue: [ aStream << '~' ].
 	aStream nextPut: $)
+]
+
+{ #category : 'converting' }
+CSLDate >> sortTextWith: someNames [
+	"Answer digits that sort like the date, with zeros for the parts that are not named. The names are year, month and day."
+
+	^ (start sortTextWith: someNames) , ((self isRange and: [ self isOpenRange not ])
+		   ifTrue: [ end sortTextWith: someNames ]
+		   ifFalse: [ '' ])
 ]
 
 { #category : 'accessing' }

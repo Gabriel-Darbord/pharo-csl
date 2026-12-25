@@ -68,6 +68,12 @@ CSLXMLElement >> elementsNamed: aString [
 	^ children select: [ :child | child isString not and: [ child name = aString ] ]
 ]
 
+{ #category : 'testing' }
+CSLXMLElement >> hasAttribute: aString [
+
+	^ attributes includesKey: aString
+]
+
 { #category : 'initialization' }
 CSLXMLElement >> initialize [
 

@@ -42,6 +42,28 @@ CSLCharacters class >> enDash [
 	^ Character value: 16r2013
 ]
 
+{ #category : 'testing' }
+CSLCharacters class >> isPunctuation: aCharacter [
+	"Whether the character is a mark and no letter, digit or space. Accents that stand alone belong to letters."
+
+	| code |
+	code := aCharacter codePoint.
+	code < 256 ifTrue: [ ^ aCharacter isAlphaNumeric not and: [ (self isSpace: aCharacter) not ] ].
+	^ (code between: 16r2010 and: 16r2027) or: [ (code between: 16r2030 and: 16r205E) or: [ code between: 16r3001 and: 16r3011 ] ]
+]
+
+{ #category : 'testing' }
+CSLCharacters class >> isSpace: aCharacter [
+	"Whether the character is a space of any width."
+
+	| code |
+	code := aCharacter codePoint.
+	^ code < 128
+		  ifTrue: [ aCharacter isSeparator ]
+		  ifFalse: [
+		  code = 16rA0 or: [ (code between: 16r2000 and: 16r200A) or: [ code = 16r202F or: [ code = 16r205F or: [ code = 16r3000 ] ] ] ] ]
+]
+
 { #category : 'characters' }
 CSLCharacters class >> narrowNoBreakSpace [
 

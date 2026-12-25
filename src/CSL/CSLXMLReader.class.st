@@ -114,16 +114,17 @@ CSLXMLReader >> read: aString [
 
 { #category : 'reading' }
 CSLXMLReader >> readAttributeValue [
+	"A line break or a tab inside a value is a space, but one that is written as a character reference stays."
 
-	| quote end value |
+	| quote end start |
 	quote := self peek.
 	(#( $" $' ) includes: quote) ifFalse: [ self signalProblem: 'a quoted value was expected' ].
 	end := source indexOf: quote startingAt: position + 1.
 	end = 0 ifTrue: [ self signalProblem: 'the value of the attribute does not end' ].
-	value := self textFrom: position + 1 to: end - 1.
+	start := position + 1.
 	position := end + 1.
-	^ value collect: [ :each |
-			  (each = Character tab or: [ each = Character cr or: [ each = Character lf ] ])
+	^ self textFrom: start to: end - 1 collect: [ :each |
+			  each isSeparator
 				  ifTrue: [ Character space ]
 				  ifFalse: [ each ] ]
 ]
@@ -217,13 +218,13 @@ CSLXMLReader >> readText [
 
 	| end text |
 	end := source indexOf: $< startingAt: position ifAbsent: [ source size + 1 ].
-	text := self textFrom: position to: end - 1.
+	text := self textFrom: position to: end - 1 collect: [ :each | each ].
 	position := end.
 	^ text
 ]
 
 { #category : 'private' }
-CSLXMLReader >> replaceReferencesFrom: start to: end [
+CSLXMLReader >> replaceReferencesFrom: start to: end collect: aBlock [
 
 	| index semicolon |
 	index := start.
@@ -231,7 +232,7 @@ CSLXMLReader >> replaceReferencesFrom: start to: end [
 			  [ index <= end ] whileTrue: [
 					  (source at: index) = $&
 						  ifFalse: [
-								  stream nextPut: (source at: index).
+								  stream nextPut: (aBlock value: (source at: index)).
 								  index := index + 1 ]
 						  ifTrue: [
 								  semicolon := source indexOf: $; startingAt: index ifAbsent: [ end + 1 ].
@@ -292,12 +293,12 @@ CSLXMLReader >> skipSpaces [
 ]
 
 { #category : 'reading' }
-CSLXMLReader >> textFrom: start to: end [
-	"Answer the text with its character references replaced."
+CSLXMLReader >> textFrom: start to: end collect: aBlock [
+	"Answer the text with its character references replaced. The block changes the characters that are written as themselves."
 
 	| text |
 	text := source copyFrom: start to: end.
 	^ (text includes: $&)
-		  ifTrue: [ self replaceReferencesFrom: start to: end ]
-		  ifFalse: [ text ]
+		  ifTrue: [ self replaceReferencesFrom: start to: end collect: aBlock ]
+		  ifFalse: [ text collect: aBlock ]
 ]

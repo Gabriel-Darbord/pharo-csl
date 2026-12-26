@@ -1,0 +1,13 @@
+SmalltalkCISpec {
+  #loading : [
+    SCIMetacelloLoadSpec {
+      #baseline : 'CSL',
+      #directory : 'src',
+      #load : [ 'all' ],
+      #platforms : [ #pharo ]
+    }
+  ],
+  #testing : {
+    #packages : [ 'CSL-Tests', 'CSL-Citezen-Tests', 'CSL-Conformance' ]
+  }
+}

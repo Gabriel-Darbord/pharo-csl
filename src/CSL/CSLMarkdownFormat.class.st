@@ -45,9 +45,20 @@ CSLMarkdownFormat >> entry: aString id: anId [
 
 	| text |
 	text := aString trimRight.
-	^ (text endsWith: '\')
-		  ifTrue: [ text allButLast ]
-		  ifFalse: [ text ]
+	(text endsWith: '\') ifTrue: [ text := text allButLast ].
+	^ self escapeListNumberIn: text
+]
+
+{ #category : 'private' }
+CSLMarkdownFormat >> escapeListNumberIn: aString [
+	"A line that begins with '1. ' or '1) ' is an item of a list in Markdown."
+
+	| end |
+	end := aString findFirst: [ :each | each isDigit not ].
+	(end < 2 or: [ (aString at: end + 1 ifAbsent: [ nil ]) ~= Character space ]) ifTrue: [ ^ aString ].
+	^ ('.)' includes: (aString at: end))
+		  ifTrue: [ aString copyReplaceFrom: end to: end - 1 with: '\' ]
+		  ifFalse: [ aString ]
 ]
 
 { #category : 'decorations' }

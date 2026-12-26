@@ -81,13 +81,12 @@ CSLOutputWriter >> mendAfter: aToken before: anotherToken isAfterQuote: isAfterQ
 	right ifEmpty: [ ^ anotherToken value: right ].
 	meeting := self class meetings at: (String with: left last with: right first) ifAbsent: [ nil ].
 	(meeting isNotNil and: [ meeting size = 1 ]) ifTrue: [
-			left := left allButLast , meeting.
+			aToken value: left allButLast , meeting.
 			right := right allButFirst ].
 	(isAfterQuote and: [ locale punctuationInQuote and: [ (aToken isLiteral and: [ anotherToken isLiteral ]) not ] ]) ifTrue: [
 			[ right isNotEmpty and: [ '.,!?' includes: right first ] ] whileTrue: [
-					left := left copyWith: right first.
+					aToken takeMark: right first.
 					right := right allButFirst ] ].
-	aToken value: left.
 	anotherToken value: right
 ]
 
@@ -109,6 +108,19 @@ CSLOutputWriter >> mendPunctuation [
 							quoted := (isAfterQuote and: [ each value size = 1 ]) ifTrue: [ previous ].
 							previous := each.
 							isAfterQuote := false ] ] ]
+]
+
+{ #category : 'punctuation' }
+CSLOutputWriter >> placeMovedMarks [
+	"A mark that moved into a quotation stands right before the closing quotation mark, and does not get the decorations of the last word."
+
+	| marks |
+	marks := ''.
+	tokens do: [ :each |
+			each isText ifTrue: [ marks := marks , each removeMovedMarks ].
+			(each isQuotes and: [ each isClosing ]) ifTrue: [
+					each value: marks.
+					marks := '' ] ]
 ]
 
 { #category : 'writing' }
@@ -134,7 +146,9 @@ CSLOutputWriter >> write: anOutput [
 
 	tokens := OrderedCollection new.
 	anOutput addTokensTo: tokens.
-	self mendPunctuation.
+	self
+		mendPunctuation;
+		placeMovedMarks.
 	^ self writeTokens
 ]
 
@@ -143,7 +157,7 @@ CSLOutputWriter >> write: aString leaving: aToken with: anObject [
 
 	aToken isQuotes ifTrue: [
 			quoteDepth := quoteDepth - 1.
-			^ self quote: aString depth: anObject ].
+			^ self quote: aString , (format text: aToken value) depth: anObject ].
 	aToken kind = #decoration ifTrue: [
 			state at: aToken value property put: anObject key.
 			^ (anObject key = anObject value or: [ aString isEmpty ])

@@ -152,8 +152,12 @@ CSLNamesElement >> outputOfCount: someLists with: aNameOptions in: aContext [
 
 	| count |
 	count := someLists inject: 0 into: [ :sum :each |
-		         sum
-		         + (aNameOptions shownCountOf: each value size isSubsequent: aContext isSubsequent added: aContext expansion addedNames) ].
+			         sum
+			         +
+			         (aNameOptions
+				          shownCountOf: each value size
+				          isSubsequent: aContext isSubsequent
+				          added: (aContext addedNamesFor: aNameOptions)) ].
 	^ CSLOutputText string: (count printPaddedWith: $0 to: (aContext isSorting
 				    ifTrue: [ 6 ]
 				    ifFalse: [ 1 ]))
@@ -161,12 +165,14 @@ CSLNamesElement >> outputOfCount: someLists with: aNameOptions in: aContext [
 
 { #category : 'reading' }
 CSLNamesElement >> readChild: anXMLElement in: aReader [
+	"A label comes before the names only when it stands before an element <name>."
 
-	anXMLElement name = 'name' ifTrue: [ ^ nameElement := aReader readElement: anXMLElement ofClass: CSLNameElement ].
+	anXMLElement name = 'name' ifTrue: [
+			isLabelFirst := labelElement isNotNil.
+			^ nameElement := aReader readElement: anXMLElement ofClass: CSLNameElement ].
 	anXMLElement name = 'et-al' ifTrue: [ ^ etAlElement := aReader readElement: anXMLElement ofClass: CSLEtAlElement ].
 	anXMLElement name = 'label' ifTrue: [
-			isLabelFirst := nameElement isNil.
-			^ labelElement := aReader readElement: anXMLElement ofClass: CSLLabelElement rules: CSLLabelElement nameRules ].
+		^ labelElement := aReader readElement: anXMLElement ofClass: CSLLabelElement rules: CSLLabelElement nameRules ].
 	anXMLElement name = 'substitute' ifTrue: [
 		^ substitute := aReader readElement: anXMLElement ofClass: CSLSubstituteElement rules: Dictionary new ].
 	aReader signalUnexpected: anXMLElement in: 'names'

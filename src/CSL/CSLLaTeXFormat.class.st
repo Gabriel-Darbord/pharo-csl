@@ -18,13 +18,13 @@ CSLLaTeXFormat >> bibliography: aCollection layout: aLayout [
 
 { #category : 'blocks' }
 CSLLaTeXFormat >> block: aString display: aKind [
+	"The command \newline ends a line, and not \\, which takes a bracket after it as its option."
 
 	aKind = 'left-margin' ifTrue: [ ^ aString trimRight , ' ' ].
 	aKind = 'right-inline' ifTrue: [ ^ aString ].
 	^ String streamContents: [ :stream |
-			  stream << (aKind = 'indent'
-				   ifTrue: [ '\hspace*{2em}' , aString ]
-				   ifFalse: [ aString ]) << '\\' << String lf ]
+			  aKind = 'indent' ifTrue: [ stream << '\hspace*{2em}' ].
+			  stream << aString << self lineEnd << String lf ]
 ]
 
 { #category : 'decorations' }
@@ -44,8 +44,8 @@ CSLLaTeXFormat >> entry: aString id: anId [
 
 	| text |
 	text := aString trimRight.
-	^ (text endsWith: '\\')
-		  ifTrue: [ text allButLast: 2 ]
+	^ (text endsWith: self lineEnd)
+		  ifTrue: [ text allButLast: self lineEnd size ]
 		  ifFalse: [ text ]
 ]
 
@@ -64,6 +64,12 @@ CSLLaTeXFormat >> escape: aCharacter [
 CSLLaTeXFormat >> italic: aString [
 
 	^ self command: 'textit' around: aString
+]
+
+{ #category : 'private' }
+CSLLaTeXFormat >> lineEnd [
+
+	^ '\newline'
 ]
 
 { #category : 'decorations' }

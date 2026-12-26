@@ -62,6 +62,19 @@ CSLDocumentTest >> testAYearLetterFollowsTheOrderOfTheBibliography [
 ]
 
 { #category : 'tests' }
+CSLDocumentTest >> testAnEntryWithOnlyItsNumberKeepsTheMargin [
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation><layout><text variable="citation-number"/></layout></citation><bibliography second-field-align="flush"><layout><text variable="citation-number"/><text variable="title"/></layout></bibliography>'
+		            references: '[{"id":"a","type":"book"}]'.
+	document format: CSLHTMLFormat new.
+	document cite: 'a'.
+	self assert: (document bibliographyEntries first includesSubstring: '<div class="csl-left-margin">1</div>')
+]
+
+{ #category : 'tests' }
 CSLDocumentTest >> testAnUnknownReferenceIsAnError [
 
 	self
@@ -80,12 +93,56 @@ CSLDocumentTest >> testCitesAreSorted [
 ]
 
 { #category : 'tests' }
+CSLDocumentTest >> testCitesWithoutANumberDoNotCollapse [
+	"A number with more text around it, such as a page, stays on its own."
+
+	| document |
+	document := self documentWith:
+		            '<citation collapse="citation-number"><layout delimiter=", "><text variable="citation-number"/><text variable="locator" prefix=": "/></layout></citation>'.
+	document add: (CSLCitation withAll: {
+				 (CSLCite id: 'doe').
+				 ((CSLCite id: 'doe-b')
+					  locator: '7';
+					  yourself).
+				 (CSLCite id: 'doe-c').
+				 (CSLCite id: 'edited') }).
+	self assert: document citationTexts first equals: '1, 2: 7, 3, 4'
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> testCitesWithoutNamesAreNotGrouped [
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation cite-group-delimiter=", "><layout delimiter="; "><group delimiter=" "><names variable="author"><name form="short"/></names><text variable="title"/></group></layout></citation>'
+		            references:
+		            '[{"id":"a","type":"book","title":"One"},{"id":"b","type":"book","title":"Two","author":[{"family":"Doe"}]},{"id":"c","type":"book","title":"Three"},{"id":"d","type":"book","title":"Four","author":[{"family":"Doe"}]}]'.
+	self citeAll: #( 'a' 'b' 'c' 'd' ) in: document.
+	self assert: document citationTexts first equals: 'One; Doe Two, Doe Four; Three'
+]
+
+{ #category : 'tests' }
 CSLDocumentTest >> testCollapsingYears [
 
 	| document |
 	document := self authorDate: 'collapse="year" disambiguate-add-year-suffix="true"'.
 	self citeAll: #( 'doe-c' 'doe-b' ) in: document.
 	self assert: document citationTexts first equals: '(Doe et al. 2024a, 2024b)'
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> testFullGivenNamesThatTellCitesApartStandInTheBibliography [
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation disambiguate-add-givenname="true"><layout><names variable="author"><name form="short" initialize-with=". "/></names></layout></citation><bibliography><layout><names variable="author"><name initialize-with=". "/></names></layout></bibliography>'
+		            references:
+		            '[{"id":"a","type":"book","author":[{"family":"Doe","given":"Jane"}]},{"id":"b","type":"book","author":[{"family":"Doe","given":"John"}]},{"id":"c","type":"book","author":[{"family":"Roe","given":"Ann"}]}]'.
+	self citeAll: #( 'a' 'b' 'c' ) in: document.
+	self assert: document citationTexts first equals: 'Jane DoeJohn DoeRoe'.
+	self assert: document bibliographyEntries asArray equals: #( 'Jane Doe' 'John Doe' 'A. Roe' )
 ]
 
 { #category : 'tests' }
@@ -124,6 +181,17 @@ CSLDocumentTest >> testNamesAreAddedUntilReferencesDiffer [
 	self citeAll: #( 'doe' ) in: document.
 	self citeAll: #( 'doe-c' ) in: document.
 	self assert: document citationTexts equals: #( '(Doe, Smith, et al. 2024)' '(Doe, Brown, et al. 2024)' )
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> testNamesThatTellCitesApartStandInTheBibliography [
+
+	| document |
+	document := self documentWith:
+		            '<citation disambiguate-add-names="true" et-al-min="3" et-al-use-first="1"><layout><names variable="author"><name form="short"/></names></layout></citation><bibliography et-al-min="3" et-al-use-first="1"><layout><names variable="author"><name form="short"/></names></layout></bibliography>'.
+	self citeAll: #( 'doe' ) in: document.
+	self citeAll: #( 'doe-c' ) in: document.
+	self assert: document bibliographyEntries asArray equals: #( 'Doe, Smith, et al.' 'Doe, Brown, et al.' )
 ]
 
 { #category : 'tests' }

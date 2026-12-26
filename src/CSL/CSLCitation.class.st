@@ -27,6 +27,13 @@ CSLCitation class >> id: aString [
 ]
 
 { #category : 'instance creation' }
+CSLCitation class >> ids: someIds [
+	"Answer a citation of several references."
+
+	^ self withAll: (someIds collect: [ :each | CSLCite id: each ])
+]
+
+{ #category : 'instance creation' }
 CSLCitation class >> with: aCite [
 
 	^ self withAll: { aCite }

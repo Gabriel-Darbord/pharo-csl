@@ -34,6 +34,16 @@ CSLTextCaseTest >> testTitle [
 ]
 
 { #category : 'tests' }
+CSLTextCaseTest >> testTitleKeepsCompoundsAndSigns [
+	"The d of d'artagnan is a word that stays small."
+
+	self
+		assert: (self write: 'one d''artagnan & co' as: 'title')
+		equals: ('One d{1}Artagnan & Co' format: { CSLCharacters apostrophe }).
+	self assert: (self write: 'an in-depth look' as: 'title') equals: 'An In-Depth Look'
+]
+
+{ #category : 'tests' }
 CSLTextCaseTest >> testUpperAndLower [
 
 	self assert: (self write: 'One' as: 'uppercase') equals: 'ONE'.

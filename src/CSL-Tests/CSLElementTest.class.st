@@ -31,12 +31,32 @@ CSLElementTest >> testAGroupIsEmptyWhenItsVariablesAre [
 ]
 
 { #category : 'tests' }
+CSLElementTest >> testALabelDoesNotKeepAGroup [
+	"The label describes a variable. The group looks only at the variables that are written."
+
+	self assert: (self write: '<group><label variable="page"/><text variable="volume"/></group>' of: 'doe') equals: ''.
+	self assert: (self write: '<group><label variable="page"/><text variable="page"/></group>' of: 'doe') equals: 'pages120-125'
+]
+
+{ #category : 'tests' }
 CSLElementTest >> testALabelFollowsTheNumberOfPages [
 
 	self
 		assert: (self write: '<label variable="page" form="short" suffix=" "/><text variable="page"/>' of: 'doe')
 		equals: 'pp. 120-125'.
 	self assertEmpty: (self write: '<label variable="page"/>' of: 'doe-b')
+]
+
+{ #category : 'tests' }
+CSLElementTest >> testALabelWithoutNameFollowsTheNames [
+	"Without an element name, the names stand at the start."
+
+	self
+		assert: (self write: '<names variable="editor"><label prefix=" (" suffix=")"/></names>' of: 'edited')
+		equals: 'Bo Adams, Cy Young (editors)'.
+	self
+		assert: (self write: '<names variable="editor"><label form="verb" suffix=" "/><name/></names>' of: 'edited')
+		equals: 'edited by Bo Adams, Cy Young'
 ]
 
 { #category : 'tests' }
@@ -68,6 +88,18 @@ CSLElementTest >> testASubstituteIsWrittenOnce [
 				 '<names variable="author"><name form="short"/><label prefix=" (" suffix=")"/><substitute><names variable="editor"/></substitute></names><names variable="editor" prefix="!"/>'
 				 of: 'edited')
 		equals: 'Adams, Young (editors)'
+]
+
+{ #category : 'tests' }
+CSLElementTest >> testAbbreviationsAmongFullNames [
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation><layout><names variable="author"><name initialize="false" initialize-with=""/></names></layout></citation>'
+		            references:
+		            '[{"id":"a","type":"book","author":[{"family":"Li","given":"S. Yu."},{"family":"Roe","given":"Ann B."}]}]'.
+	self assert: (document textOf: (document cite: 'a')) equals: 'S Yu Li, Ann B Roe'
 ]
 
 { #category : 'tests' }
@@ -144,6 +176,15 @@ CSLElementTest >> testPunctuationMovesIntoTheQuotes [
 ]
 
 { #category : 'tests' }
+CSLElementTest >> testPunctuationMovesOutOfItalics [
+	"A mark that meets another one goes away, whatever the format around it."
+
+	self
+		assert: (self htmlOf: '<group delimiter=". "><text value="One." font-style="italic"/><text value="Two"/></group>' of: 'doe')
+		equals: '<i>One.</i> Two'
+]
+
+{ #category : 'tests' }
 CSLElementTest >> testQuotesInsideQuotesAreInnerOnes [
 
 	self assert: (self write: '<text variable="title" quotes="true"/>' of: 'beethoven') equals: '[[On small [things]]]'
@@ -168,7 +209,27 @@ CSLElementTest >> testTextWritesAVariable [
 ]
 
 { #category : 'tests' }
+CSLElementTest >> testTheFormatOfNameAppliesToEachName [
+
+	self
+		assert: (self htmlOf: '<names variable="editor"><name font-style="italic" delimiter="; "/></names>' of: 'edited')
+		equals: '<i>Bo Adams</i>; <i>Cy Young</i>'
+]
+
+{ #category : 'tests' }
 CSLElementTest >> testTitleCaseNeedsEnglish [
 
 	self assert: (self write: '<text variable="title" text-case="title"/>' of: 'doe') equals: 'A History of the iPad'
+]
+
+{ #category : 'tests' }
+CSLElementTest >> testTitleCaseWithTheLanguageCodeOfLibraries [
+	"Libraries write the code eng for English."
+
+	| document |
+	document := self
+		            documentWith: '<citation><layout delimiter="; "><text variable="title" text-case="title"/></layout></citation>'
+		            references:
+		            '[{"id":"a","type":"book","title":"one word","language":"eng"},{"id":"b","type":"book","title":"ein wort","language":"ger"}]'.
+	self assert: (document textOf: (document add: (CSLCitation ids: #( 'a' 'b' )))) equals: 'One Word; ein wort'
 ]

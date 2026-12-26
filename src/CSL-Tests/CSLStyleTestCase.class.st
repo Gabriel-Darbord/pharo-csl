@@ -43,6 +43,24 @@ CSLStyleTestCase >> documentWith: aString [
 ]
 
 { #category : 'fixture' }
+CSLStyleTestCase >> documentWith: aString references: aJSON [
+
+	^ (CSLDocument style: (self styleWith: aString) locale: self locale)
+		  addReferences: (CSLReferenceReader readAllFrom: aJSON);
+		  yourself
+]
+
+{ #category : 'fixture' }
+CSLStyleTestCase >> htmlOf: anElement of: anId [
+	"Answer what the element of a layout writes about the reference, as HTML."
+
+	| document |
+	document := self documentWith: ('<citation><layout>{1}</layout></citation>' format: { anElement }).
+	document format: CSLHTMLFormat new.
+	^ document textOf: (document cite: anId)
+]
+
+{ #category : 'fixture' }
 CSLStyleTestCase >> locale [
 
 	^ CSLLocaleReader read: '<locale xml:lang="en-US">

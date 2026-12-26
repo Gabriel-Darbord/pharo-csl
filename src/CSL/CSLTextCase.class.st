@@ -55,6 +55,14 @@ CSLTextCase class >> stopWords [
 			  stopWords ]
 ]
 
+{ #category : 'private' }
+CSLTextCase >> addWordFrom: aStart to: anEnd to: aCollection [
+	"The start is nil when only marks stand between two spaces. What starts with a sign, such as &, is no word that can change."
+
+	aStart ifNil: [ ^ self ].
+	(characters at: aStart) isAlphaNumeric ifTrue: [ aCollection add: (self withoutLastMarks: (aStart to: anEnd)) ]
+]
+
 { #category : 'applying' }
 CSLTextCase >> apply: aName to: anOutput [
 
@@ -152,9 +160,11 @@ CSLTextCase >> isStopWord: aString [
 ]
 
 { #category : 'testing' }
-CSLTextCase >> isWordPart: aCharacter [
+CSLTextCase >> isWordEdge: aCharacter [
+	"Whether the character stands between two words. The parts of a compound with a hyphen are words of their own."
 
-	^ aCharacter isAlphaNumeric or: [ aCharacter = $. or: [ self isApostrophe: aCharacter ] ]
+	^ (self isSpace: aCharacter) or: [
+		  aCharacter = $/ or: [ aCharacter = $- or: [ aCharacter codePoint between: 16r2010 and: 16r2015 ] ] ]
 ]
 
 { #category : 'testing' }
@@ -179,6 +189,15 @@ CSLTextCase >> lower: anInteger [
 CSLTextCase >> lowercase [
 
 	1 to: characters size do: [ :index | self lower: index ]
+]
+
+{ #category : 'testing' }
+CSLTextCase >> opensWord: aCharacter [
+	"Whether the character can stand before the first letter of a word, such as a parenthesis or a quotation mark."
+
+	^ (self isApostrophe: aCharacter) or: [
+			  ('([{"<*#~.,:;!?' includes: aCharacter) or: [
+				  #( 16r00A1 16r00AB 16r00BB 16r00BF 16r2018 16r201A 16r201C 16r201D 16r201E 16r2039 ) includes: aCharacter codePoint ] ]
 ]
 
 { #category : 'private' }
@@ -253,19 +272,21 @@ CSLTextCase >> withoutLastMarks: anInterval [
 
 { #category : 'private' }
 CSLTextCase >> wordIntervals [
-	"Answer the interval of each word. A word starts with a letter or a digit. The article of French and Italian, as in d'Artagnan, is a word of its own."
+	"Answer the interval of each word. A word starts with a letter or a digit, behind its opening marks. The article of French and Italian, as in d'Artagnan, is a word of its own."
 
 	| words start |
 	words := OrderedCollection new.
 	start := nil.
 	characters withIndexDo: [ :each :index |
-			start ifNil: [ each isAlphaNumeric ifTrue: [ start := index ] ] ifNotNil: [
-					(self isWordPart: each) ifFalse: [
-							words add: (start to: index - 1).
-							start := nil ].
-					(start = (index - 1) and: [ (self isApostrophe: each) and: [ (characters at: start) = $d ] ]) ifTrue: [
-							words add: (start to: index).
-							start := nil ] ] ].
-	start ifNotNil: [ words add: (start to: characters size) ].
-	^ words collect: [ :each | self withoutLastMarks: each ]
+			(self isWordEdge: each)
+				ifTrue: [
+						self addWordFrom: start to: index - 1 to: words.
+						start := nil ]
+				ifFalse: [
+						(start isNil and: [ (self opensWord: each) not ]) ifTrue: [ start := index ].
+						(start = (index - 1) and: [ (self isApostrophe: each) and: [ (characters at: start) = $d ] ]) ifTrue: [
+								self addWordFrom: start to: index to: words.
+								start := nil ] ] ].
+	self addWordFrom: start to: characters size to: words.
+	^ words
 ]

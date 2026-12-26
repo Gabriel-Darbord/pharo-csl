@@ -77,6 +77,15 @@ CSLStyle >> citation: anArea [
 ]
 
 { #category : 'accessing' }
+CSLStyle >> citationUseFirst [
+	"Answer how many names a cite shows of a long list."
+
+	^ (CSLNameOptions withAll: {
+			   self nameAttributes.
+			   citation nameAttributes }) useFirst ifNil: [ 1 ]
+]
+
+{ #category : 'accessing' }
 CSLStyle >> defaultLanguage [
 
 	^ attributes at: 'default-locale' ifAbsent: [ 'en-US' ]

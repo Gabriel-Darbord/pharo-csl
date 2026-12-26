@@ -45,10 +45,11 @@ CSLLabelElement class >> rules [
 
 { #category : 'writing' }
 CSLLabelElement >> contentIn: aContext [
+	"A label describes a variable, but does not count as a call of it when a group looks whether its variables are empty."
 
 	| value |
-	value := aContext textOf: variable form: nil.
-	value isString ifFalse: [ ^ nil ].
+	value := aContext valueOf: variable.
+	(value isString and: [ value isNotEmpty ]) ifFalse: [ ^ nil ].
 	(variable = 'locator' and: [ aContext cite hasLabelInLocator ]) ifTrue: [ ^ nil ].
 	^ CSLOutputText string: (aContext locale
 			   term: (variable = 'locator'

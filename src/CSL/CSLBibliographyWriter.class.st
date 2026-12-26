@@ -29,11 +29,14 @@ CSLBibliographyWriter class >> outputsIn: aDocument [
 CSLBibliographyWriter >> align: somePieces [
 	"The first field stands in the margin, and everything else next to it."
 
-	((area attributeAt: 'second-field-align') isNil or: [ somePieces size < 2 ]) ifTrue: [ ^ somePieces ].
+	| margin |
+	(area attributeAt: 'second-field-align') ifNil: [ ^ somePieces ].
+	margin := (CSLOutputGroup with: somePieces first)
+		          display: 'left-margin';
+		          yourself.
+	somePieces size = 1 ifTrue: [ ^ { margin } ].
 	^ {
-		  ((CSLOutputGroup with: somePieces first)
-			   display: 'left-margin';
-			   yourself).
+		  margin.
 		  ((CSLOutputGroup withAll: somePieces allButFirst)
 			   display: 'right-inline';
 			   yourself) }

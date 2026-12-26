@@ -30,6 +30,20 @@ CSLInitials >> addFullWord: aString [
 ]
 
 { #category : 'private' }
+CSLInitials >> addInitialOf: aString [
+	"Among words in full and without a mark, an abbreviation such as 'Yu.' needs a space to stay apart from the text before it."
+
+	| initial |
+	initial := self initialOf: aString.
+	(shortensWords not and: [ mark isEmpty and: [ initial size > 1 and: [ stream contents isNotEmpty ] ] ]) ifTrue: [
+			self trimEnd.
+			stream space ].
+	stream
+		nextPutAll: initial;
+		nextPutAll: mark
+]
+
+{ #category : 'private' }
 CSLInitials >> addMarkedWord: aString opening: aTag [
 	"The word has a tag in its middle, as in '<b>John</b>-Quiggly'."
 
@@ -65,9 +79,7 @@ CSLInitials >> addWord: aString opening: anOpeningTag closing: aClosingTag [
 	parts doWithIndex: [ :each :index |
 			(index = 1 or: [ (self firstLetterOf: each) isUppercase ]) ifTrue: [
 					index > 1 ifTrue: [ self joinWithHyphen ].
-					stream
-						nextPutAll: (self initialOf: each);
-						nextPutAll: mark ] ].
+					self addInitialOf: each ] ].
 	aClosingTag ifNotEmpty: [
 			self trimEnd.
 			stream

@@ -155,6 +155,13 @@ CSLNameOptions >> sortSeparator [
 	^ attributes at: 'sort-separator' ifAbsent: [ ', ' ]
 ]
 
+{ #category : 'accessing' }
+CSLNameOptions >> useFirst [
+	"Answer how many names are shown when the list is cut, or nil when it never is."
+
+	^ etAlUseFirst
+]
+
 { #category : 'testing' }
 CSLNameOptions >> usesDelimiterAfter: anInteger before: aName isInverted: aBoolean [
 	"The name is 'last' or 'et-al', and the number says how many names come before it. The boolean says whether the one right before has its family name first."

@@ -80,7 +80,7 @@ CSLCitationWriter >> collapseNumbersOf: someGroups [
 	| ranges |
 	ranges := self
 		          rangesOf: (someGroups flatCollect: [ :each | each ])
-		          following: [ :each :previous | each isPlain and: [ previous isPlain and: [ each follows: previous ] ] ].
+		          following: [ :each :previous | each isPlainNumber and: [ previous isPlainNumber and: [ each follows: previous ] ] ].
 	^ ranges collect: [ :each |
 			  each first output: (self rangeOutputOf: (each collect: [ :piece | piece output ])).
 			  each ]
@@ -143,6 +143,13 @@ CSLCitationWriter >> groupDelimiter [
 ]
 
 { #category : 'groups' }
+CSLCitationWriter >> groupKeyOf: aPiece [
+	"Two cites without names have nothing in common, unless they differ only in the letter after the year."
+
+	^ aPiece namesText ifEmpty: [ { (self textWithoutLetterOf: aPiece) } ]
+]
+
+{ #category : 'groups' }
 CSLCitationWriter >> groups [
 	"Answer the pieces in collections with the same names. A group stands where its first cite was."
 
@@ -150,7 +157,7 @@ CSLCitationWriter >> groups [
 	(self collapsesNames or: [ (area attributeAt: 'cite-group-delimiter') isNotNil ]) ifFalse: [
 		^ self pieces collect: [ :each | OrderedCollection with: each ] ].
 	groups := OrderedDictionary new.
-	self pieces do: [ :each | (groups at: each namesText ifAbsentPut: [ OrderedCollection new ]) add: each ].
+	self pieces do: [ :each | (groups at: (self groupKeyOf: each) ifAbsentPut: [ OrderedCollection new ]) add: each ].
 	^ groups values asOrderedCollection
 ]
 

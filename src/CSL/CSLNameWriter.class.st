@@ -62,9 +62,7 @@ CSLNameWriter >> addEndTo: outputs after: aCount [
 { #category : 'private' }
 CSLNameWriter >> around: outputs [
 
-	| output |
-	output := nameElement enclose: (nameElement decorate: (CSLOutputGroup withAll: outputs) in: context).
-	^ CSLOutputGroup with: output
+	^ CSLOutputGroup with: (nameElement enclose: (CSLOutputGroup withAll: outputs))
 ]
 
 { #category : 'private' }
@@ -149,7 +147,7 @@ CSLNameWriter >> join: someOutputs [
 CSLNameWriter >> output [
 
 	| count outputs |
-	count := options shownCountOf: names size isSubsequent: context isSubsequent added: context expansion addedNames.
+	count := options shownCountOf: names size isSubsequent: context isSubsequent added: (context addedNamesFor: options).
 	count = 0 ifTrue: [
 			^ CSLOutputGroup new
 				  children: #(  );
@@ -167,6 +165,7 @@ CSLNameWriter >> output [
 
 { #category : 'private' }
 CSLNameWriter >> outputAt: anInteger [
+	"The decorations of the element <name> hold for each name, and not for what stands between the names."
 
 	| name output |
 	name := names at: anInteger.
@@ -176,7 +175,7 @@ CSLNameWriter >> outputAt: anInteger [
 				          name isLiteral
 					          ifTrue: [ self part: 'family' around: (self format: 'family' texts: { name literal }) ]
 					          ifFalse: [ self outputOf: name at: anInteger ] ].
-	^ (CSLNamesOutput with: output)
+	^ (CSLNamesOutput with: (nameElement decorate: output in: context))
 		  names: { name };
 		  role: #person;
 		  yourself

@@ -81,6 +81,15 @@ CSLFormatTest >> testLaTeX [
 ]
 
 { #category : 'tests' }
+CSLFormatTest >> testLinesInLaTeX [
+	"After \\ LaTeX would take the bracket as an option."
+
+	self
+		assert: (self write: '<text value="a" display="block"/><text value="[b]" display="block"/>' of: 'doe' in: CSLLaTeXFormat new)
+		equals: 'a\newline' , String lf , '[b]'
+]
+
+{ #category : 'tests' }
 CSLFormatTest >> testLinksCanBeOff [
 
 	| document |
@@ -99,6 +108,14 @@ CSLFormatTest >> testMarkdown [
 	self
 		assert: (self write: self decorations of: 'doe' in: CSLMarkdownFormat new)
 		equals: '*a \& b\_c* **d** <span style="font-variant:small-caps;">e</span><sup>2</sup>'
+]
+
+{ #category : 'tests' }
+CSLFormatTest >> testNumbersInMarkdownStartNoList [
+
+	self assert: (self write: '<text value="1. a"/>' of: 'doe' in: CSLMarkdownFormat new) equals: '1\. a'.
+	self assert: (self write: '<text value="2024) a"/>' of: 'doe' in: CSLMarkdownFormat new) equals: '2024\) a'.
+	self assert: (self write: '<text value="1a. b"/>' of: 'doe' in: CSLMarkdownFormat new) equals: '1a. b'
 ]
 
 { #category : 'tests' }

@@ -258,6 +258,7 @@ CSLDisambiguator >> run [
 	self addsGivenNames
 		ifTrue: [ sets := self expandGivenNamesIn: sets ]
 		ifFalse: [ self addsNames ifTrue: [ sets := sets flatCollect: [ :each | self addNamesTo: each ] ] ].
+	(self addsGivenNames and: [ self maxLevel = 2 ]) ifTrue: [ self showFullNamesInBibliography ].
 	sets := sets flatCollect: [ :each | self useConditionsFor: each ].
 	(area isTrue: 'disambiguate-add-year-suffix') ifTrue: [
 		sets do: [ :set | set withIndexDo: [ :each :index | each expansion yearSuffix: index ] ] ]
@@ -272,6 +273,25 @@ CSLDisambiguator >> setEntries: someEntries style: aStyle locale: aLocale [
 	area := aStyle citation.
 	outputs := IdentityDictionary new.
 	conditionCounts := IdentityDictionary new
+]
+
+{ #category : 'given names' }
+CSLDisambiguator >> showFullNamesInBibliography [
+	"A cite without initials shows the whole given name at once. The entry of the bibliography may have initials, and must show the whole name too when the initials of two persons are the same."
+
+	| pairs initials |
+	pairs := entries flatCollect: [ :entry |
+			         (self personsOf: entry)
+				         select: [ :each |
+				         (entry expansion levelOf: each names first) = 1 and: [ each asPlainString includesSubstring: each names first given ] ]
+				         thenCollect: [ :each | entry -> each names first ] ].
+	initials := CSLInitials new.
+	(self groupsOf: pairs by: [ :each |
+			 {
+				 each value family.
+				 (initials write: each value given) } ]) do: [ :group |
+			(group allSatisfy: [ :each | each value isSamePersonAs: group first value ]) ifFalse: [
+				group do: [ :each | each key expansion name: each value putLevel: 2 ] ] ]
 ]
 
 { #category : 'comparing' }

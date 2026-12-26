@@ -40,6 +40,16 @@ CSLContext class >> style: aStyle locale: aLocale [
 		  yourself
 ]
 
+{ #category : 'disambiguation' }
+CSLContext >> addedNamesFor: aNameOptions [
+	"Answer how many names more than the style asks for are written. An entry of the bibliography shows at least the names that keep the cites apart, and may show enough of them already."
+
+	| added |
+	added := entry expansion addedNames.
+	(added = 0 or: [ self isBibliography not or: [ aNameOptions useFirst isNil ] ]) ifTrue: [ ^ added ].
+	^ (style citationUseFirst + added - aNameOptions useFirst max: 0) min: added
+]
+
 { #category : 'accessing' }
 CSLContext >> area [
 	"Answer the part of the style that writes: its citation or its bibliography."
@@ -161,11 +171,11 @@ CSLContext >> isBibliography [
 
 { #category : 'testing' }
 CSLContext >> isEnglish [
-	"Whether the reference is written in English. A reference without a language has the one of the style."
+	"Whether the reference is written in English. A reference without a language has the one of the style. Libraries also write 'eng'."
 
 	| language |
 	language := (self reference at: 'language') ifNil: [ style defaultLanguage ].
-	^ (language trimBoth copyUpTo: $-) asLowercase = 'en'
+	^ #( 'en' 'eng' ) includes: (language trimBoth copyUpTo: $-) asLowercase
 ]
 
 { #category : 'testing' }

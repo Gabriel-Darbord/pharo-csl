@@ -71,6 +71,13 @@ CSLCitePiece >> isPlain [
 	^ (cite hasLocator or: [ cite hasAffixes ]) not
 ]
 
+{ #category : 'testing' }
+CSLCitePiece >> isPlainNumber [
+	"Whether I show a number, and nothing keeps me from being joined with a neighbour."
+
+	^ self isPlain and: [ (output firstWithRole: #citationNumber) isNotNil ]
+]
+
 { #category : 'accessing' }
 CSLCitePiece >> letterOutput [
 	"Answer the piece that shows the letter after the year, or nil. A year without a letter has an empty piece."

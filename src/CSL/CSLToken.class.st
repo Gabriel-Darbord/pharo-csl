@@ -10,7 +10,8 @@ Class {
 		'kind',
 		'value',
 		'step',
-		'isLiteral'
+		'isLiteral',
+		'movedCount'
 	],
 	#category : 'CSL-Output',
 	#package : 'CSL',
@@ -45,7 +46,8 @@ CSLToken class >> text: aString [
 CSLToken >> initialize [
 
 	super initialize.
-	isLiteral := false
+	isLiteral := false.
+	movedCount := 0
 ]
 
 { #category : 'testing' }
@@ -111,12 +113,31 @@ CSLToken >> printOn: aStream [
 		<< ')'
 ]
 
+{ #category : 'punctuation' }
+CSLToken >> removeMovedMarks [
+	"Answer the marks that moved into the quotation, and leave me as I was before."
+
+	| marks |
+	marks := value last: movedCount.
+	value := value allButLast: movedCount.
+	movedCount := 0.
+	^ marks
+]
+
 { #category : 'initialization' }
 CSLToken >> setStep: aStep kind: aKind value: anObject [
 
 	step := aStep.
 	kind := aKind.
 	value := anObject
+]
+
+{ #category : 'punctuation' }
+CSLToken >> takeMark: aCharacter [
+	"The mark that follows a quotation moves into it, behind my text."
+
+	value := value copyWith: aCharacter.
+	movedCount := movedCount + 1
 ]
 
 { #category : 'accessing' }

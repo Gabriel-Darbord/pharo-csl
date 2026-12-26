@@ -121,7 +121,7 @@ CSLContext >> firstPage [
 
 { #category : 'groups' }
 CSLContext >> group: aBlock [
-	"Evaluate the block, which answers output or nil. Answer nil also when it asked for variables and all of them were empty. For what is around it, an output counts as a variable with a value."
+	"Evaluate the block, which answers output or nil. Answer nil also when it asked for variables and all of them were empty. For what is around it, an output counts as a variable with a value, and a group without output as an empty one."
 
 	| callsBefore rendersBefore output |
 	callsBefore := calls.
@@ -171,11 +171,9 @@ CSLContext >> isBibliography [
 
 { #category : 'testing' }
 CSLContext >> isEnglish [
-	"Whether the reference is written in English. A reference without a language has the one of the style. Libraries also write 'eng'."
+	"Libraries also write 'eng'."
 
-	| language |
-	language := (self reference at: 'language') ifNil: [ style defaultLanguage ].
-	^ #( 'en' 'eng' ) includes: (language trimBoth copyUpTo: $-) asLowercase
+	^ #( 'en' 'eng' ) includes: (self language trimBoth copyUpTo: $-) asLowercase
 ]
 
 { #category : 'testing' }
@@ -201,6 +199,13 @@ CSLContext >> isSorting [
 CSLContext >> isSubsequent [
 
 	^ cite isNotNil and: [ cite isSubsequent ]
+]
+
+{ #category : 'accessing' }
+CSLContext >> language [
+	"Answer the language of the reference. A reference without one has the language of the style."
+
+	^ (self reference at: 'language') ifNil: [ style defaultLanguage ]
 ]
 
 { #category : 'accessing' }

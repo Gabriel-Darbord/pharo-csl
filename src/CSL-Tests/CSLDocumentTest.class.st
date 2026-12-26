@@ -110,6 +110,21 @@ CSLDocumentTest >> testCitesWithoutANumberDoNotCollapse [
 ]
 
 { #category : 'tests' }
+CSLDocumentTest >> testCitesWithoutNamesAreJoinedOnlyWithANeighbour [
+	"Works without names that differ only in the letter collapse when they stand together, and are not moved to each other."
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation cite-group-delimiter=", " collapse="year-suffix" disambiguate-add-year-suffix="true"><layout delimiter="; "><group delimiter=" "><names variable="author"><name form="short"/></names><text variable="publisher"/><date variable="issued"><date-part name="year"/></date></group></layout></citation>'
+		            references:
+		            '[{"id":"a","type":"book","publisher":"Map","issued":{"date-parts":[[2024]]}},{"id":"b","type":"book","publisher":"Map","issued":{"date-parts":[[2024]]}},{"id":"c","type":"book","publisher":"Sun","issued":{"date-parts":[[2020]]}}]'.
+	self citeAll: #( 'a' 'b' 'c' ) in: document.
+	self citeAll: #( 'a' 'c' 'b' ) in: document.
+	self assert: document citationTexts equals: #( 'Map 2024a, b; Sun 2020' 'Map 2024a; Sun 2020; Map 2024b' )
+]
+
+{ #category : 'tests' }
 CSLDocumentTest >> testCitesWithoutNamesAreNotGrouped [
 
 	| document |
@@ -265,4 +280,20 @@ CSLDocumentTest >> testTheAuthorCanBeHidden [
 							    hidesAuthor: true;
 							    yourself))))
 		equals: '(2020)'
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> testTheStyleGivesALanguageToAReference [
+	"Turkish has a capital letter for the i with a dot."
+
+	| style document |
+	style := CSLStyle fromString:
+		         '<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="tr-TR"><info><title>Test</title><id>test</id></info><citation><layout delimiter=", "><text variable="title" text-case="uppercase"/></layout></citation></style>'.
+	document := (CSLDocument style: style locale: self locale)
+		            addReferences:
+			            (CSLReferenceReader readAllFrom:
+					             '[{"id":"a","type":"book","title":"iki"},{"id":"b","type":"book","title":"iki","language":"en"}]');
+		            yourself.
+	self citeAll: #( 'a' 'b' ) in: document.
+	self assert: document citationTexts first equals: ('{1}K{1}, IKI' format: { (Character value: 16r130) asString })
 ]

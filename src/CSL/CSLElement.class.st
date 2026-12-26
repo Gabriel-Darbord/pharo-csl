@@ -127,7 +127,7 @@ CSLElement >> decorate: anOutput in: aContext [
 
 	stripsPeriods ifTrue: [ anOutput textsDo: [ :each | each string: (each string copyWithout: $.) ] ].
 	(textCase isNil or: [ textCase = 'title' and: [ aContext isEnglish not ] ]) ifFalse: [
-		CSLTextCase apply: textCase to: anOutput language: (aContext reference at: 'language') ].
+		CSLTextCase apply: textCase to: anOutput language: aContext language ].
 	(decorations isEmpty and: [ isQuoted not ]) ifTrue: [ ^ anOutput ].
 	^ (CSLOutputGroup with: anOutput)
 		  decorations: decorations;

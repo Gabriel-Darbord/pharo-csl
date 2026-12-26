@@ -143,22 +143,26 @@ CSLCitationWriter >> groupDelimiter [
 ]
 
 { #category : 'groups' }
-CSLCitationWriter >> groupKeyOf: aPiece [
-	"Two cites without names have nothing in common, unless they differ only in the letter after the year."
-
-	^ aPiece namesText ifEmpty: [ { (self textWithoutLetterOf: aPiece) } ]
-]
-
-{ #category : 'groups' }
 CSLCitationWriter >> groups [
 	"Answer the pieces in collections with the same names. A group stands where its first cite was."
 
 	| groups |
 	(self collapsesNames or: [ (area attributeAt: 'cite-group-delimiter') isNotNil ]) ifFalse: [
 		^ self pieces collect: [ :each | OrderedCollection with: each ] ].
-	groups := OrderedDictionary new.
-	self pieces do: [ :each | (groups at: (self groupKeyOf: each) ifAbsentPut: [ OrderedCollection new ]) add: each ].
-	^ groups values asOrderedCollection
+	groups := OrderedCollection new.
+	self pieces do: [ :each |
+			(groups detect: [ :group | self is: each in: group following: groups last ] ifNone: [ groups add: OrderedCollection new ])
+				add: each ].
+	^ groups
+]
+
+{ #category : 'groups' }
+CSLCitationWriter >> is: aPiece in: aGroup following: aLastGroup [
+	"Two cites without names have nothing in common, unless they are neighbours that differ only in the letter after the year."
+
+	aPiece namesText = aGroup first namesText ifFalse: [ ^ false ].
+	^ aPiece namesText isNotEmpty or: [
+		  aGroup == aLastGroup and: [ (self textWithoutLetterOf: aPiece) = (self textWithoutLetterOf: aGroup last) ] ]
 ]
 
 { #category : 'joining' }

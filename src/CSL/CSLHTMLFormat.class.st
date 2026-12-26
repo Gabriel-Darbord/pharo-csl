@@ -176,8 +176,7 @@ CSLHTMLFormat >> superscript: aString [
 CSLHTMLFormat >> text: aString [
 
 	(aString noneSatisfy: [ :each |
-		 (#( $& $< $> ) includes: each) or: [ each codePoint > 127 and: [ self class superscripts includesKey: each ] ] ]) ifTrue: [
-		^ aString ].
+		 ('&<>' includes: each) or: [ each codePoint > 127 and: [ self class superscripts includesKey: each ] ] ]) ifTrue: [ ^ aString ].
 	^ String streamContents: [ :stream | aString do: [ :each | stream nextPutAll: (self escape: each) ] ]
 ]
 

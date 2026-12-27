@@ -260,8 +260,9 @@ CSLDocument >> locale [
 
 { #category : 'citations' }
 CSLDocument >> move: aCitation to: anInteger [
-	"The integer is the place that the citation has afterwards."
+	"The integer is the place that the citation has afterwards. A place that does not exist changes nothing."
 
+	(anInteger between: 1 and: citations size) ifFalse: [ ^ SubscriptOutOfBounds signalFor: anInteger ].
 	self remove: aCitation.
 	^ self add: aCitation at: anInteger
 ]

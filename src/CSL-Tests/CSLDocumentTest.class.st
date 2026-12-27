@@ -48,6 +48,24 @@ CSLDocumentTest >> testANewCitationSaysWhichOnesChange [
 ]
 
 { #category : 'tests' }
+CSLDocumentTest >> testAPlaceThatDoesNotExistChangesNothing [
+
+	| document first second |
+	document := self numbered: ''.
+	first := document cite: 'doe'.
+	second := document cite: 'doe-b'.
+	#( 0 3 7 ) do: [ :place |
+			self should: [ document move: first to: place ] raise: SubscriptOutOfBounds.
+			self assert: document citations asArray equals: {
+					first.
+					second } ].
+	document move: first to: 2.
+	self assert: document citations asArray equals: {
+			second.
+			first }
+]
+
+{ #category : 'tests' }
 CSLDocumentTest >> testAYearLetterFollowsTheOrderOfTheBibliography [
 
 	| document |

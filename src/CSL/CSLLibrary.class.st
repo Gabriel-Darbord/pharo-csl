@@ -173,10 +173,15 @@ CSLLibrary >> setStyles: aDirectory locales: anotherDirectory [
 CSLLibrary >> styleNamed: aName [
 	"Answer the style with the name of its file, such as 'apa'. A dependent style is answered as its parent, with the language of the dependent one."
 
-	| style |
+	| style parent |
 	style := CSLStyle fromString: (self textOfStyle: aName).
 	style isDependent ifFalse: [ ^ style ].
-	^ (self styleNamed: (style parentId copyAfterLast: $/)) withLanguageOf: style
+	parent := CSLStyle fromString: (self textOfStyle: (style parentId copyAfterLast: $/)).
+	parent isDependent ifTrue: [
+			CSLError signalProblem: ('The style "{1}" depends on "{2}", which must be an independent style' format: {
+						 aName.
+						 style parentId }) ].
+	^ parent withLanguageOf: style
 ]
 
 { #category : 'private' }

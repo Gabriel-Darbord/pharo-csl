@@ -60,6 +60,22 @@ CSLLibraryTest >> testALanguageWithoutAFileIsEnglish [
 ]
 
 { #category : 'tests' }
+CSLLibraryTest >> testAParentMustBeIndependent [
+
+	| directory library |
+	directory := FileSystem memory root.
+	self
+		write:
+		'<style version="1.0"><info><title>Loop</title><id>http://www.zotero.org/styles/loop</id><link rel="independent-parent" href="http://www.zotero.org/styles/loop"/></info></style>'
+		to: directory / 'styles' / 'dependent' / 'loop.csl'.
+	library := CSLLibrary styles: directory / 'styles' locales: directory / 'locales'.
+	self should: [ library styleNamed: 'loop' ] raise: CSLError withExceptionDo: [ :error |
+			self
+				assert: error problem
+				equals: 'The style "loop" depends on "http://www.zotero.org/styles/loop", which must be an independent style' ]
+]
+
+{ #category : 'tests' }
 CSLLibraryTest >> testAStyleThatDoesNotExist [
 
 	self

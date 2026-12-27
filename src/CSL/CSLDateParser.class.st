@@ -9,9 +9,6 @@ I read a date from a text. I know the form of ISO 8601 with its ranges, the mark
 Class {
 	#name : 'CSLDateParser',
 	#superclass : 'Object',
-	#instVars : [
-		'source'
-	],
 	#category : 'CSL-References',
 	#package : 'CSL',
 	#tag : 'References'
@@ -125,7 +122,6 @@ CSLDateParser >> parse: aString [
 	"All kinds of spaces separate words, such as the one that breaks no line."
 
 	| text isUncertain date |
-	source := aString.
 	text := (aString collect: [ :each |
 			         ((CSLCharacters isSpace: each) or: [ each isSeparator ])
 				         ifTrue: [ Character space ]

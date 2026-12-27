@@ -12,6 +12,20 @@ Class {
 	#package : 'CSL-Conformance'
 }
 
+{ #category : 'tests' }
+CSLStylesTest >> bookWithDates: aString [
+	"Answer a book as a JSON parser makes it, in which every date is only the text."
+
+	| book |
+	book := {
+		        ('id' -> aString).
+		        ('type' -> 'book').
+		        ('title' -> 'A Book to Come').
+		        ('author' -> { { ('family' -> 'Brooks') } asDictionary }) } asDictionary.
+	CSLVocabulary dateVariables do: [ :each | book at: each put: { ('literal' -> aString) } asDictionary ].
+	^ book
+]
+
 { #category : 'accessing' }
 CSLStylesTest >> defaultTimeLimit [
 
@@ -36,6 +50,26 @@ CSLStylesTest >> setUp [
 	super setUp.
 	data := CSLData fromEnvironment.
 	data ifNil: [ self skip: 'the variable CSL_DATA is not set' ]
+]
+
+{ #category : 'tests' }
+CSLStylesTest >> testEveryStyleSortsDatesThatAreOnlyAText [
+	"Many styles sort by a date or compare the years, so a book without a year is written between two others."
+
+	| library references texts |
+	library := data library.
+	texts := CSLReferenceReader new readAll: (#( 'forthcoming' 'in press' ) collect: [ :text | self bookWithDates: text ]).
+	references := self references , texts.
+	data styleNames do: [ :each |
+			| style document |
+			style := library styleNamed: each.
+			document := CSLDocument style: style locale: (library localeFor: style defaultLanguage).
+			document addReferences: references.
+			document add: (CSLCitation ids: (references collect: [ :reference | reference id ])).
+			self assert: document citationTexts size equals: 1.
+			style bibliography ifNotNil: [
+					self assert: document entries size equals: references size.
+					document bibliographyEntries ] ]
 ]
 
 { #category : 'tests' }

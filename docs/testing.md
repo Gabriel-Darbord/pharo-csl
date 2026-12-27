@@ -78,6 +78,8 @@ suite resultOf: (suite cases detect: [ :each | each name = 'number_OrdinalSpacin
 `CSLStylesTest` reads every independent style of the styles repository, and
 writes one book and one article with it. None may give an error or an empty
 text. Two styles have no entry for one of the two works, and the test names them.
+A second test does the same with books whose dates are only a text, such as "in
+press".
 
 ## Planted faults
 

@@ -243,9 +243,7 @@ CSLDateElement >> readFrom: anXMLElement in: aReader [
 { #category : 'private' }
 CSLDateElement >> sortTextOf: aDate with: someParts [
 
-	^ aDate isLiteral
-		  ifTrue: [ aDate literal ]
-		  ifFalse: [ aDate sortTextWith: (someParts collect: #name) ]
+	^ aDate sortTextWith: (someParts collect: #name)
 ]
 
 { #category : 'enumerating' }

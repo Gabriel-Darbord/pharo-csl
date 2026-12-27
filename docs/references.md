@@ -45,6 +45,10 @@ A date is one of these:
 
 A year before Christ is negative.
 
+A date that is only a text sorts by this text, so it comes after all years, and
+before them when the style sorts downwards. The specification does not name this
+case. A reference without a date is always the last one.
+
 ### Text inside a title
 
 A title can have the marks `<i>`, `<b>`, `<sub>`, `<sup>`,

@@ -36,6 +36,20 @@ CSLDocumentTest >> numbered: attributes [
 ]
 
 { #category : 'tests' }
+CSLDocumentTest >> testANameWithoutAGivenNameIsToldApart [
+
+	| document |
+	document := self
+		            documentWith:
+		            '<citation disambiguate-add-givenname="true"><layout delimiter="; "><names variable="author"><name form="short"/></names></layout></citation><bibliography><layout><names variable="author"/></layout></bibliography>'
+		            references:
+		            '[{"id":"a","author":[{"family":"Brooks"}]},{"id":"b","author":[{"family":"Brooks","given":"Frederick"}]}]'.
+	document add: (CSLCitation ids: #( 'a' 'b' )).
+	self assert: document citationTexts first equals: 'Brooks; Frederick Brooks'.
+	self assert: document bibliographyEntries asArray equals: #( 'Brooks' 'Frederick Brooks' )
+]
+
+{ #category : 'tests' }
 CSLDocumentTest >> testANewCitationSaysWhichOnesChange [
 
 	| document first |
@@ -162,6 +176,17 @@ CSLDocumentTest >> testCollapsingYears [
 	document := self authorDate: 'collapse="year" disambiguate-add-year-suffix="true"'.
 	self citeAll: #( 'doe-c' 'doe-b' ) in: document.
 	self assert: document citationTexts first equals: '(Doe et al. 2024a, 2024b)'
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> testDatesThatAreOnlyATextAreSortedAfterYears [
+	"A variable and a macro give the same order, and a reference without a date is always the last one."
+
+	#( '<key variable="issued"/>' '<key macro="date"/>' ) do: [ :key |
+			self assert: (self titlesSortedBy: key) equals: #( 'Old' 'New' 'Soon' 'Never' ).
+			self
+				assert: (self titlesSortedBy: (key copyReplaceAll: '/>' with: ' sort="descending"/>'))
+				equals: #( 'Soon' 'New' 'Old' 'Never' ) ]
 ]
 
 { #category : 'tests' }
@@ -314,4 +339,19 @@ CSLDocumentTest >> testTheStyleGivesALanguageToAReference [
 		            yourself.
 	self citeAll: #( 'a' 'b' ) in: document.
 	self assert: document citationTexts first equals: ('{1}K{1}, IKI' format: { (Character value: 16r130) asString })
+]
+
+{ #category : 'tests' }
+CSLDocumentTest >> titlesSortedBy: aKey [
+	"Answer the titles of a bibliography with the key, for two years, a date that is only a text, and no date."
+
+	| document |
+	document := self
+		            documentWith:
+			            ('<macro name="date"><date variable="issued"><date-part name="year"/></date></macro><citation><layout><text variable="title"/></layout></citation><bibliography><sort>{1}</sort><layout><text variable="title"/></layout></bibliography>'
+				             format: { aKey })
+		            references:
+		            '[{"id":"a","title":"Never"},{"id":"b","title":"Soon","issued":{"literal":"in press"}},{"id":"c","title":"New","issued":{"date-parts":[[2020]]}},{"id":"d","title":"Old","issued":{"date-parts":[[1990]]}}]'.
+	document includeAll.
+	^ document bibliographyEntries asArray
 ]

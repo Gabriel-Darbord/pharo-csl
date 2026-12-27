@@ -193,8 +193,9 @@ CSLDate >> printOn: aStream [
 
 { #category : 'converting' }
 CSLDate >> sortTextWith: someNames [
-	"Answer digits that sort like the date, with zeros for the parts that are not named. The names are year, month and day."
+	"Answer digits that sort like the date, with zeros for the parts that are not named. The names are year, month and day. When I am only a text, answer this text, which comes after all digits."
 
+	self isLiteral ifTrue: [ ^ literal ifNil: [ '' ] ].
 	^ (start sortTextWith: someNames) , ((self isRange and: [ self isOpenRange not ])
 		   ifTrue: [ end sortTextWith: someNames ]
 		   ifFalse: [ '' ])

@@ -277,13 +277,16 @@ CSLDisambiguator >> setEntries: someEntries style: aStyle locale: aLocale [
 
 { #category : 'given names' }
 CSLDisambiguator >> showFullNamesInBibliography [
-	"A cite without initials shows the whole given name at once. The entry of the bibliography may have initials, and must show the whole name too when the initials of two persons are the same."
+	"A cite without initials shows the whole given name at once. The entry of the bibliography may have initials, and must show the whole name too when the initials of two persons are the same. A person without a given name has nothing to show."
 
 	| pairs initials |
 	pairs := entries flatCollect: [ :entry |
 			         (self personsOf: entry)
 				         select: [ :each |
-				         (entry expansion levelOf: each names first) = 1 and: [ each asPlainString includesSubstring: each names first given ] ]
+						         | name |
+						         name := each names first.
+						         (entry expansion levelOf: name) = 1 and: [
+							         name given isEmptyOrNil not and: [ each asPlainString includesSubstring: name given ] ] ]
 				         thenCollect: [ :each | entry -> each names first ] ].
 	initials := CSLInitials new.
 	(self groupsOf: pairs by: [ :each |

@@ -36,17 +36,16 @@ CSLDate class >> from: aDatePoint to: anotherDatePoint [
 
 { #category : 'instance creation' }
 CSLDate class >> fromDictionary: aDictionary [
-	"Read one date of CSL-JSON. Date parts win over a raw text, and this over a literal one."
+	"Read one date of CSL-JSON. Date parts win over a raw text, and this over a literal one. A value that is null counts as missing."
 
-	| date parts season |
-	parts := (aDictionary at: 'date-parts' ifAbsent: [ nil ]) ifNil: [ #(  ) ].
+	| date points season |
+	points := self pointsFrom: ((aDictionary at: 'date-parts' ifAbsent: [ nil ]) ifNil: [ #(  ) ]).
 	date := self new.
-	(parts isNotEmpty and: [ parts first isString not and: [ parts first isNumber ] ]) ifTrue: [ parts := { parts } ].
-	parts ifNotEmpty: [
-			date start: (CSLDatePoint fromParts: parts first).
-			parts size > 1 ifTrue: [ date end: ((CSLDatePoint fromParts: parts second) ifNil: [ #open ]) ] ].
-	(date start isNil and: [ aDictionary includesKey: 'raw' ]) ifTrue: [ date := self fromString: (aDictionary at: 'raw') asString ].
-	date start ifNil: [ aDictionary at: 'literal' ifPresent: [ :text | date literal: text asString ] ].
+	(points isNotEmpty and: [ points first isNotNil ]) ifTrue: [
+			date start: points first.
+			points size > 1 ifTrue: [ date end: (points second ifNil: [ #open ]) ] ].
+	date start ifNil: [ (aDictionary at: 'raw' ifAbsent: [ nil ]) ifNotNil: [ :text | date := self fromString: text asString ] ].
+	date start ifNil: [ (aDictionary at: 'literal' ifAbsent: [ nil ]) ifNotNil: [ :text | date literal: text asString ] ].
 	season := aDictionary at: 'season' ifAbsent: [ nil ].
 	(season isNotNil and: [ date start isNotNil and: [ date start month isNil ] ]) ifTrue: [
 		date start season: (CSLDateParser seasonNamed: season asString) ].
@@ -66,6 +65,14 @@ CSLDate class >> literal: aString [
 	^ self new
 		  literal: aString;
 		  yourself
+]
+
+{ #category : 'private' }
+CSLDate class >> pointsFrom: aCollection [
+	"The collection is a list of date parts, or the parts of one date alone."
+
+	(aCollection isEmpty or: [ aCollection anySatisfy: #isArray ]) ifFalse: [ ^ { (CSLDatePoint fromParts: aCollection) } ].
+	^ aCollection collect: [ :each | each ifNotNil: [ CSLDatePoint fromParts: each ] ]
 ]
 
 { #category : 'instance creation' }

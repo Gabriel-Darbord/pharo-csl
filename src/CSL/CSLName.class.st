@@ -37,18 +37,22 @@ CSLName class >> family: aFamilyName given: aGivenName [
 
 { #category : 'instance creation' }
 CSLName class >> fromDictionary: aDictionary [
-	"Read one name of CSL-JSON."
+	"Read one name of CSL-JSON. An empty part is the same as a missing one."
 
-	| new isTrue |
+	| new isTrue texts |
 	isTrue := [ :key | #( true 'true' 1 '1' ) includes: (aDictionary at: key ifAbsent: [ false ]) ].
+	texts := self textKeys collect: [ :key |
+			         | text |
+			         text := aDictionary at: key ifAbsent: [ nil ].
+			         text isEmptyOrNil ifFalse: [ text ] ].
 	new := self new.
 	new
-		family: (aDictionary at: 'family' ifAbsent: [ nil ]);
-		given: (aDictionary at: 'given' ifAbsent: [ nil ]);
-		suffix: (aDictionary at: 'suffix' ifAbsent: [ nil ]);
-		droppingParticle: (aDictionary at: 'dropping-particle' ifAbsent: [ nil ]);
-		nonDroppingParticle: (aDictionary at: 'non-dropping-particle' ifAbsent: [ nil ]);
-		literal: (aDictionary at: 'literal' ifAbsent: [ nil ]);
+		family: texts first;
+		given: texts second;
+		suffix: texts third;
+		droppingParticle: texts fourth;
+		nonDroppingParticle: texts fifth;
+		literal: texts sixth;
 		commaSuffix: (isTrue value: 'comma-suffix');
 		staticOrdering: (isTrue value: 'static-ordering').
 	(isTrue value: 'isInstitution') ifTrue: [ ^ self literal: new family ].
@@ -62,6 +66,13 @@ CSLName class >> literal: aString [
 	^ self new
 		  literal: aString;
 		  yourself
+]
+
+{ #category : 'data' }
+CSLName class >> textKeys [
+	"The keys of a name in CSL-JSON whose values are texts."
+
+	^ #( 'family' 'given' 'suffix' 'dropping-particle' 'non-dropping-particle' 'literal' )
 ]
 
 { #category : 'comparing' }

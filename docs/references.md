@@ -18,7 +18,9 @@ reference type. "'book'"
 
 A value with the wrong form is a `CSLError` that names the reference and the
 variable, such as `Reference "doe": the variable "author" must be a list of
-names`.
+names`. This holds for the parts of a name and of a date too. `null` and an empty
+text are the same as no value. A list or an object in the place of a text is left
+out without an error, because Crossref writes such lists, for example for `ISSN`.
 
 ### Names
 
@@ -93,6 +95,8 @@ What a reader should know:
 - The names of BibTeX and the most used ones of BibLaTeX are known. A field
   without a variable in CSL is left out.
 - A LaTeX command that is not known loses its name and keeps its text.
+- A month can have a day, as in `"10~" # jan`, or be two months, as in
+  `May--June`. When it is not understood, the date is the year alone.
 - `and others` becomes a name "others".
 
 The commit of Citezen is fixed in the baseline.

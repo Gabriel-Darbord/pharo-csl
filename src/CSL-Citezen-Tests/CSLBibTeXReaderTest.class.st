@@ -5,6 +5,14 @@ Class {
 	#package : 'CSL-Citezen-Tests'
 }
 
+{ #category : 'fixture' }
+CSLBibTeXReaderTest >> dateInMonth: aString [
+	"Answer the date of an entry of 2024 whose month is written so."
+
+	^ (self read: (String streamContents: [ :stream | stream << '@article{a, year = 2024, month = ' << aString << '}' ])) at:
+		  'issued'
+]
+
 { #category : 'tests' }
 CSLBibTeXReaderTest >> namesIn: aString [
 
@@ -45,6 +53,12 @@ CSLBibTeXReaderTest >> testAnArticle [
 ]
 
 { #category : 'tests' }
+CSLBibTeXReaderTest >> testAnUnknownMonthLeavesTheYear [
+
+	#( '{Michaelmas}' '{13}' '{}' ) do: [ :month | self assert: (self dateInMonth: month) equals: (CSLDate fromString: '2024') ]
+]
+
+{ #category : 'tests' }
 CSLBibTeXReaderTest >> testAnUnknownTypeIsADocument [
 
 	self assert: (self read: '@misc{a, title = {T}}') type equals: 'document'
@@ -67,6 +81,13 @@ CSLBibTeXReaderTest >> testMonths [
 ]
 
 { #category : 'tests' }
+CSLBibTeXReaderTest >> testMonthsWithADay [
+
+	#( '"10~" # may' '{10~May}' '"10 " # may' '{May 10}' '{May~10}' ) do: [ :month |
+		self assert: (self dateInMonth: month) equals: (CSLDate fromString: '2024-05-10') ]
+]
+
+{ #category : 'tests' }
 CSLBibTeXReaderTest >> testNames [
 
 	self assert: (self namesIn: 'Jane Mary Doe') equals: { (CSLName family: 'Doe' given: 'Jane Mary') }.
@@ -86,6 +107,13 @@ CSLBibTeXReaderTest >> testParticlesAndSuffixes [
 			self assert: name given equals: 'Ludwig'.
 			self assert: name nonDroppingParticle equals: 'van' ].
 	self assert: (self namesIn: 'Doe, Jr., Jane') first suffix equals: 'Jr.'
+]
+
+{ #category : 'tests' }
+CSLBibTeXReaderTest >> testSeveralMonths [
+
+	#( '{May--June}' '{May-June}' '{May/June}' '{May -- June}' ) do: [ :month |
+		self assert: (self dateInMonth: month) equals: (CSLDate fromString: '2024-05/2024-06') ]
 ]
 
 { #category : 'tests' }

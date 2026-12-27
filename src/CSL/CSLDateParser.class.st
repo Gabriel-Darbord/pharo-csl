@@ -122,10 +122,14 @@ CSLDateParser >> numericPointIn: aString [
 
 { #category : 'parsing' }
 CSLDateParser >> parse: aString [
+	"All kinds of spaces separate words, such as the one that breaks no line."
 
 	| text isUncertain date |
 	source := aString.
-	text := aString trimBoth.
+	text := (aString collect: [ :each |
+			         ((CSLCharacters isSpace: each) or: [ each isSeparator ])
+				         ifTrue: [ Character space ]
+				         ifFalse: [ each ] ]) trimBoth.
 	isUncertain := text anySatisfy: [ :each | '?~' includes: each ].
 	text := (text reject: [ :each | '?~' includes: each ]) trimBoth.
 	#( 'circa ' 'ca. ' 'c. ' ) do: [ :each |

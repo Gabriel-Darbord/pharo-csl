@@ -31,8 +31,18 @@ CSLReferenceReader class >> readAllFrom: aString [
 CSLReferenceReader >> dateFrom: aValue of: aVariable in: aReference [
 
 	aValue isString ifTrue: [ ^ CSLDate fromString: aValue ].
-	aValue isDictionary ifFalse: [ self signalProblem: 'a date' with: aVariable in: aReference ].
+	(aValue isDictionary and: [ self isDate: aValue ]) ifFalse: [ self signalProblem: 'a date' with: aVariable in: aReference ].
 	^ CSLDate fromDictionary: aValue
+]
+
+{ #category : 'private' }
+CSLReferenceReader >> idIn: aDictionary [
+	"Some programs give numbers to their references."
+
+	| id |
+	id := (aDictionary at: 'id' ifAbsent: [ nil ]) ifNil: [ CSLError signalProblem: 'A reference has no id' ].
+	(id isString or: [ id isNumber ]) ifFalse: [ CSLError signalProblem: 'The id of a reference must be a text or a number' ].
+	^ id asString
 ]
 
 { #category : 'initialization' }
@@ -43,10 +53,52 @@ CSLReferenceReader >> initialize [
 ]
 
 { #category : 'reading' }
+CSLReferenceReader >> isDate: aDictionary [
+	"Whether the date has parts of the right form: a list with the numbers of one date, or a list of one or two such lists."
+
+	| parts |
+	(#( 'raw' 'literal' 'season' ) allSatisfy: [ :key | self isPlainValue: (aDictionary at: key ifAbsent: [ nil ]) ]) ifFalse: [
+		^ false ].
+	parts := (aDictionary at: 'date-parts' ifAbsent: [ nil ]) ifNil: [ ^ true ].
+	^ (self isDateParts: parts) or: [ parts isArray and: [ parts allSatisfy: [ :each | each isNil or: [ self isDateParts: each ] ] ] ]
+]
+
+{ #category : 'testing' }
+CSLReferenceReader >> isDatePart: anObject [
+	"Some programs write the numbers as texts."
+
+	anObject isString ifFalse: [ ^ anObject isNil or: [ anObject isNumber ] ].
+	^ anObject trimBoth isEmpty or: [ anObject trimBoth asInteger isNotNil ]
+]
+
+{ #category : 'testing' }
+CSLReferenceReader >> isDateParts: anObject [
+	"Whether it is a list such as 2024, 12, 24."
+
+	^ anObject isArray and: [ anObject allSatisfy: [ :each | self isDatePart: each ] ]
+]
+
+{ #category : 'reading' }
+CSLReferenceReader >> isName: aDictionary [
+	"Whether each part of the name is a text or missing."
+
+	^ CSLName textKeys allSatisfy: [ :key |
+			  | part |
+			  part := aDictionary at: key ifAbsent: [ nil ].
+			  part isNil or: [ part isString ] ]
+]
+
+{ #category : 'reading' }
+CSLReferenceReader >> isPlainValue: anObject [
+
+	^ anObject isNil or: [ anObject isString or: [ anObject isNumber ] ]
+]
+
+{ #category : 'reading' }
 CSLReferenceReader >> namesFrom: aValue of: aVariable in: aReference [
 
 	| names |
-	(aValue isArray and: [ aValue allSatisfy: #isDictionary ]) ifFalse: [
+	(aValue isArray and: [ aValue allSatisfy: [ :each | each isDictionary and: [ self isName: each ] ] ]) ifFalse: [
 		self signalProblem: 'a list of names' with: aVariable in: aReference ].
 	names := aValue collect: [ :each | CSLName fromDictionary: each ].
 	^ names reject: #isEmpty
@@ -56,9 +108,13 @@ CSLReferenceReader >> namesFrom: aValue of: aVariable in: aReference [
 CSLReferenceReader >> read: aDictionary [
 
 	| reference |
+	aDictionary isDictionary ifFalse: [
+		CSLError signalProblem: 'A reference must be an object with an id, and not ' , aDictionary printString ].
 	reference := CSLReference new.
-	reference id: (aDictionary at: 'id' ifAbsent: [ CSLError signalProblem: 'A reference has no id' ]) asString.
-	aDictionary at: 'type' ifPresent: [ :type | type ifNotNil: [ reference type: type ] ].
+	reference id: (self idIn: aDictionary).
+	(aDictionary at: 'type' ifAbsent: [ nil ]) ifNotNil: [ :type |
+			type isString ifFalse: [ self signalProblem: 'a text' with: 'type' in: reference ].
+			reference type: type ].
 	aDictionary keysAndValuesDo: [ :key :value |
 		(#( 'id' 'type' ) includes: key) ifFalse: [ self read: value as: (self variableNamed: key) in: reference ] ].
 	readsNoteVariables ifTrue: [ self readNoteOf: reference ].
@@ -85,6 +141,8 @@ CSLReferenceReader >> read: aValue as: aVariable in: aReference [
 CSLReferenceReader >> readAll: aCollection [
 	"Read a list of dictionaries, as a JSON parser makes them."
 
+	(aCollection isCollection and: [ aCollection isString not and: [ aCollection isDictionary not ] ]) ifFalse: [
+		CSLError signalProblem: 'The references must be a list of objects' ].
 	^ aCollection collect: [ :each | self read: each ] as: Array
 ]
 
@@ -95,8 +153,9 @@ CSLReferenceReader >> readAllFrom: aString [
 	data := [ STONJSON fromString: aString ]
 		        on: STONReaderError
 		        do: [ :error | CSLError signalProblem: 'The references are not valid JSON: ' , error messageText ].
-	data isDictionary ifTrue: [ data := { data } ].
-	^ self readAll: data
+	^ self readAll: (data isDictionary
+			   ifTrue: [ { data } ]
+			   ifFalse: [ data ])
 ]
 
 { #category : 'reading' }

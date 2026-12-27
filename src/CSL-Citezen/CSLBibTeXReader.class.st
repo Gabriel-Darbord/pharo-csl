@@ -100,6 +100,23 @@ CSLBibTeXReader >> at: aVariable put: aValue [
 	aValue ifNotNil: [ result at: aVariable ifAbsentPut: [ aValue ] ]
 ]
 
+{ #category : 'private' }
+CSLBibTeXReader >> datesWith: aMonth in: aYear [
+	"Answer the texts that can be the date: in one month, or from one month to another one."
+
+	| months |
+	months := (aMonth copyReplaceAll: CSLCharacters enDash asString with: '/') splitOn: [ :each | '/-' includes: each ].
+	months := months reject: [ :each | each trimBoth isEmpty ].
+	^ {
+		  (' ' join: {
+				   aMonth.
+				   aYear }) trimBoth.
+		  ('/' join: (months collect: [ :each |
+					    ' ' join: {
+							    each trimBoth.
+							    aYear } ])) }
+]
+
 { #category : 'reading' }
 CSLBibTeXReader >> dictionaryFrom: aCZEntry [
 	"Answer the entry in the CSL-JSON form."
@@ -129,17 +146,15 @@ CSLBibTeXReader >> entryType [
 
 { #category : 'private' }
 CSLBibTeXReader >> issued [
-	"The month is a name, a number, or a text with a day such as '5 May'."
+	"The month is a name, a number, two names such as 'May--June', or a text with a day such as '5 May'. When it is something else, the year alone is the date, so that the reference is still cited and sorted by its year."
 
 	| year month |
 	(self literalOf: 'date') ifNotNil: [ :text | ^ { ('raw' -> text) } asDictionary ].
 	year := (self textOf: 'year') ifNil: [ ^ nil ].
-	month := self textOf: 'month'.
-	month ifNil: [ ^ { ('raw' -> year) } asDictionary ].
-	month isAllDigits ifTrue: [ month := CSLDateParser monthNames at: month asInteger ifAbsent: [ '' ] ].
-	^ { ('raw' -> ('{1} {2}' format: {
-			    month.
-			    year }) trimBoth) } asDictionary
+	month := (self textOf: 'month') ifNil: [ '' ].
+	(month isNotEmpty and: [ month isAllDigits ]) ifTrue: [ month := CSLDateParser monthNames at: month asInteger ifAbsent: [ '' ] ].
+	^ { ('raw' -> ((self datesWith: month in: year) detect: [ :each | (CSLDate fromString: each) isLiteral not ] ifNone: [ year ])) }
+		  asDictionary
 ]
 
 { #category : 'private' }

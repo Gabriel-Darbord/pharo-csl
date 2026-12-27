@@ -33,13 +33,15 @@ CSLComparison class >> directory: aDirectory data: aData [
 ]
 
 { #category : 'comparing' }
-CSLComparison >> causeOf: aDifference about: someReferences [
-	"Answer the cause that a program can see, or nil."
+CSLComparison >> causeOf: aDifference withoutLanguage: anotherDifference [
+	"Answer the cause that a program can see, or nil. The other difference is the one that is left when no reference is in Japanese, Chinese or Vietnamese, and nil when none is left."
 
-	(aDifference expected characters includesSubstring: 'CSL STYLE ERROR') ifTrue: [ ^ 'empty' ].
-	(someReferences anySatisfy: [ :each | #( 'ja' 'zh' 'vi' ) includes: (each at: 'language') ]) ifTrue: [ ^ 'language' ].
-	aDifference findCauseIn: viewSets.
-	^ aDifference cause
+	| cause |
+	anotherDifference ifNil: [ ^ 'language' ].
+	cause := self visibleCauseOf: anotherDifference.
+	^ (cause isNil or: [ aDifference expected = anotherDifference expected ])
+		  ifTrue: [ cause ]
+		  ifFalse: [ 'language+' , cause ]
 ]
 
 { #category : 'causes' }
@@ -87,18 +89,18 @@ CSLComparison >> differenceOf: aString from: anotherString at: anInteger [
 CSLComparison >> differencesIn: aStyleName [
 	"Answer the texts that do not look the same, each with its cause."
 
-	| document texts expected differences causes sources |
-	document := self documentIn: aStyleName.
-	texts := self textsOf: document.
+	| texts expected differences causes |
+	texts := self textsOf: (self documentIn: aStyleName).
 	expected := self expectedTextsIn: aStyleName.
-	self assert: texts size = expected size.
-	sources := self sourcesOf: texts in: document.
+	self assert: texts size = expected first size.
 	causes := self causesByPlaceIn: aStyleName.
 	differences := OrderedCollection new.
 	texts withIndexDo: [ :each :index |
-			(self differenceOf: each from: (expected at: index) at: index) ifNotNil: [ :difference |
+			(self differenceOf: each from: (expected first at: index) at: index) ifNotNil: [ :difference |
+					| other |
+					other := self differenceOf: each from: (expected second at: index) at: index.
 					difference cause:
-						((self causeOf: difference about: (sources at: index)) ifNil: [ causes at: difference place ifAbsent: [ 'unexplained' ] ]).
+						((self causeOf: difference withoutLanguage: other) ifNil: [ causes at: difference place ifAbsent: [ 'unexplained' ] ]).
 					differences add: difference ] ].
 	^ differences
 ]
@@ -120,11 +122,13 @@ CSLComparison >> documentIn: aString [
 
 { #category : 'accessing' }
 CSLComparison >> expectedTextsIn: aStyleName [
-	"Answer what citeproc-js wrote, in the same order."
+	"Answer two lists of what citeproc-js wrote, in the order of my texts: the texts, and the same ones with references in another language in the place of Japanese, Chinese and Vietnamese."
 
 	| texts |
 	texts := STONJSON fromString: (data citeprocTextsFor: aStyleName) contents.
-	^ (texts at: 'citations') , (texts at: 'bibliography')
+	^ {
+		  texts.
+		  (texts at: 'neutral') } collect: [ :each | (each at: 'citations') , (each at: 'bibliography') ]
 ]
 
 { #category : 'causes' }
@@ -170,20 +174,6 @@ CSLComparison >> setDirectory: aDirectory data: aData [
 	viewSets := CSLDifference viewSets
 ]
 
-{ #category : 'comparing' }
-CSLComparison >> sourcesOf: someTexts in: aDocument [
-	"Answer the references that each text is about. A bibliography leaves out an entry that has nothing to write."
-
-	| entries |
-	entries := aDocument entries.
-	someTexts size = (citations size + entries size) ifFalse: [
-			| outputs |
-			outputs := aDocument style bibliography ifNil: [ #(  ) ] ifNotNil: [ CSLBibliographyWriter outputsIn: aDocument ].
-			entries := (1 to: outputs size) select: [ :index | (outputs at: index) isNotNil ] thenCollect: [ :index | entries at: index ] ].
-	^ (citations collect: [ :each | each collect: [ :cite | aDocument referenceAt: (cite at: 'id') ] ])
-	  , (entries collect: [ :each | { each reference } ])
-]
-
 { #category : 'accessing' }
 CSLComparison >> styleNames [
 
@@ -195,4 +185,12 @@ CSLComparison >> textsOf: aDocument [
 	"Answer the texts of all citations and then of all entries of the bibliography."
 
 	^ aDocument citationTexts , (aDocument bibliographyEntries collect: [ :each | each trimBoth ] as: Array)
+]
+
+{ #category : 'comparing' }
+CSLComparison >> visibleCauseOf: aDifference [
+
+	(aDifference expected characters includesSubstring: 'CSL STYLE ERROR') ifTrue: [ ^ 'empty' ].
+	aDifference findCauseIn: viewSets.
+	^ aDifference cause
 ]

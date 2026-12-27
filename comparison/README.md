@@ -84,7 +84,7 @@ twice in a row, or again after a while.
 
 Some differences are the same in many styles. The program takes a property away
 from both texts, such as the case of the letters. When they are equal then, this
-property is the cause. Two causes together are written with a `+`.
+property is the cause. Causes that come together are written with a `+`.
 
 In the examples, the first line is of citeproc-js and the second one of this
 library.
@@ -135,6 +135,9 @@ The element `cs:name` "can be used to describe the formatting of individual
 names, and the separation of names within a name variable". Its formatting holds
 for each name, and not for "et al." or for the text between the names.
 
+citeproc-js also writes titles in Chinese and Japanese characters without
+italics. The attribute `font-style` "Sets the font style", for any script.
+
 ### spaces
 
 A space that breaks or does not break a line, such as the one in "y Gasset", and
@@ -172,11 +175,22 @@ in which they are cited".
 
 ### language
 
-References in Japanese, Chinese and Vietnamese. citeproc-js looks at the language
-of the reference: it writes the family name first, without a comma, and leaves
-out italics and labels. The specification looks at the script of the name:
-"names written in Asian scripts are always displayed with the family name
-preceding the given name". A name in Latin letters is written as any other.
+```text
+Oyaizu Makoto, “Studies on Products of Browning Reaction
+Makoto Oyaizu, “Studies on Products of Browning Reaction
+```
+
+citeproc-js looks at the language of the reference: for Japanese, Chinese and
+Vietnamese it writes the family name first, without a comma. The specification
+looks at the script of the name: "names written in Asian scripts are always
+displayed with the family name preceding the given name". A name in Latin
+letters is written as any other.
+
+To find this cause, citeproc-js writes the document a second time, with the
+language of these references changed to German. `language` is the cause when this
+second text is the same as the one of this library. When both texts of
+citeproc-js differ from it, the line has the other cause too, such as
+`language+case`. When the language changes nothing, it is no cause.
 
 ### empty
 
@@ -237,6 +251,18 @@ african-online-scientific-information-systems-harvard and acta-paediatrica test
 several types without the attribute `match`. The default is "all": "element only
 tests "true" when all conditions test "true" for all given test values". A
 reference has one type, so the test never holds. citeproc-js takes "any" there.
+
+### no-locator
+
+```text
+“[…]流行病学特征分析,” in 中华流行病学杂志, no. 02, 2020, 41
+“[…]流行病学特征分析,” in 中华流行病学杂志, vol. 41, no. 02, 2020
+```
+
+The condition `locator` "Tests whether the locator matches the given locator
+types". For citeproc-js `locator="page"` also holds in the bibliography, and for
+a cite without a locator. The styles of Chicago and of Oxford Journals then leave
+out the page or the label of the volume, or write the volume twice.
 
 ### old-years
 

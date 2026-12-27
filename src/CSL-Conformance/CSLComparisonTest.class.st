@@ -13,6 +13,15 @@ Class {
 	#package : 'CSL-Conformance'
 }
 
+{ #category : 'fixture' }
+CSLComparisonTest >> causeOf: aString withoutLanguage: anotherString in: aWrittenString [
+	"The first two texts are of citeproc-js, the second one of them without a language that changes it."
+
+	^ comparison
+		  causeOf: (comparison differenceOf: aWrittenString from: aString at: 1)
+		  withoutLanguage: (comparison differenceOf: aWrittenString from: anotherString at: 1)
+]
+
 { #category : 'accessing' }
 CSLComparisonTest >> defaultTimeLimit [
 
@@ -47,6 +56,21 @@ CSLComparisonTest >> testFindsPlantedFaults [
 						assert: (#( 'apa' 'ieee' 'chicago-notes-bibliography' ) anySatisfy: [ :each |
 								 (comparison linesFor: each) asArray ~= (comparison explainedLinesFor: each) asArray ])
 						description: [ 'the comparison does not find ' , fault name ] ] ]
+]
+
+{ #category : 'tests' }
+CSLComparisonTest >> testTheLanguageIsACauseOnlyWhenItChangesTheText [
+
+	| written |
+	written := '(Makoto Oyaizu 1986; Doe 1990)'.
+	self assert: (self causeOf: '(Oyaizu Makoto 1986; Doe 1990)' withoutLanguage: written in: written) equals: 'language'.
+	self
+		assert: (self causeOf: '(Doe 1990; Makoto Oyaizu 1986)' withoutLanguage: '(Doe 1990; Makoto Oyaizu 1986)' in: written)
+		equals: 'order'.
+	self
+		assert: (self causeOf: '(Doe 1990; Oyaizu Makoto 1986)' withoutLanguage: '(Doe 1990; Makoto Oyaizu 1986)' in: written)
+		equals: 'language+order'.
+	self assert: (self causeOf: '(Oyaizu Makoto; Doe)' withoutLanguage: '(Makoto Oyaizu; Doe)' in: written) equals: nil
 ]
 
 { #category : 'tests' }

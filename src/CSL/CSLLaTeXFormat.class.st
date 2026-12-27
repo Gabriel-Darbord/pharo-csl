@@ -51,12 +51,12 @@ CSLLaTeXFormat >> entry: aString id: anId [
 
 { #category : 'text' }
 CSLLaTeXFormat >> escape: aCharacter [
+	"The old font encoding of pdfLaTeX has other signs in the places of < > and |."
 
 	('&%$#_{}' includes: aCharacter) ifTrue: [ ^ '\' , aCharacter asString ].
-	aCharacter = $\ ifTrue: [ ^ '\textbackslash{}' ].
-	aCharacter = $~ ifTrue: [ ^ '\textasciitilde{}' ].
-	aCharacter = $^ ifTrue: [ ^ '\textasciicircum{}' ].
 	aCharacter = CSLCharacters noBreakSpace ifTrue: [ ^ '~' ].
+	#( $\ 'backslash' $~ 'asciitilde' $^ 'asciicircum' $< 'less' $> 'greater' $| 'bar' ) pairsDo: [ :each :name |
+		each = aCharacter ifTrue: [ ^ '\text' , name , '{}' ] ].
 	^ aCharacter asString
 ]
 
@@ -74,10 +74,10 @@ CSLLaTeXFormat >> lineEnd [
 
 { #category : 'decorations' }
 CSLLaTeXFormat >> link: aString to: anAddress [
-	"In an address only the characters % # and \ need care."
+	"In an address only the characters % # and \ need care, and braces, which would end it."
 
 	| address |
-	address := anAddress.
+	address := (anAddress copyReplaceAll: '{' with: '%7B') copyReplaceAll: '}' with: '%7D'.
 	#( '\' '%' '#' ) do: [ :each | address := address copyReplaceAll: each with: '\' , each ].
 	^ String streamContents: [ :stream | stream << '\href{' << address << '}{' << aString << '}' ]
 ]
@@ -120,8 +120,14 @@ CSLLaTeXFormat >> superscript: aString [
 
 { #category : 'text' }
 CSLLaTeXFormat >> text: aString [
+	"LaTeX makes a dash of two hyphens, which would change an address. An empty group keeps them apart."
 
-	^ String streamContents: [ :stream | aString do: [ :each | stream nextPutAll: (self escape: each) ] ]
+	| previous |
+	^ String streamContents: [ :stream |
+			  aString do: [ :each |
+					  (each = $- and: [ previous = $- ]) ifTrue: [ stream nextPutAll: '{}' ].
+					  stream nextPutAll: (self escape: each).
+					  previous := each ] ]
 ]
 
 { #category : 'decorations' }

@@ -93,9 +93,29 @@ CSLMarkdownFormat >> mark: aMark around: aString [
 ]
 
 { #category : 'decorations' }
+CSLMarkdownFormat >> normalCaps: aString [
+
+	^ self style: 'font-variant:normal;' around: aString
+]
+
+{ #category : 'decorations' }
+CSLMarkdownFormat >> normalWeight: aString [
+
+	^ self style: 'font-weight:normal;' around: aString
+]
+
+{ #category : 'decorations' }
 CSLMarkdownFormat >> smallCaps: aString [
 
-	^ '<span style="font-variant:small-caps;">{1}</span>' format: { aString }
+	^ self style: 'font-variant:small-caps;' around: aString
+]
+
+{ #category : 'decorations' }
+CSLMarkdownFormat >> style: aStyle around: aString [
+
+	^ '<span style="{1}">{2}</span>' format: {
+			  aStyle.
+			  aString }
 ]
 
 { #category : 'decorations' }
@@ -128,7 +148,7 @@ CSLMarkdownFormat >> underline: aString [
 
 { #category : 'decorations' }
 CSLMarkdownFormat >> upright: aString [
-	"Two marks inside each other, as in '*a *b* c*', end the italic text and start it again."
+	"Marks inside each other, as in '*a *b* c*', are italic twice in CommonMark, so this needs HTML."
 
-	^ self mark: '*' around: aString
+	^ self style: 'font-style:normal;' around: aString
 ]

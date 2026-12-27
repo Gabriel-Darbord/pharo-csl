@@ -30,6 +30,10 @@ and `bibliography` the whole list.
 A DOI, a URL, a PMID and a PMCID become links, in the bibliography and in the
 notes. `document isLinking: false` turns them off.
 
+A URL is a link only when it begins with `https://`, `http://` or `ftp://`. Any
+other one, such as `javascript:…`, is written as text, for references often come
+from somewhere else.
+
 ## Lines of the bibliography
 
 A style can ask for a hanging indent, for a number in the margin, or for space

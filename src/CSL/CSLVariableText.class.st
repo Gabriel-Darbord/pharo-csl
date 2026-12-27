@@ -38,13 +38,13 @@ CSLVariableText class >> rules [
 
 { #category : 'private' }
 CSLVariableText >> addressOf: aString [
-	"Answer where the link of an identifier goes, or nil when I write something else."
+	"Answer where the link goes, or nil when there is none. References come from many sources, so a URL is a link only when it leads to a page: 'javascript:...' would run a program."
 
-	| base |
+	| base address |
 	base := self class addresses at: variable ifAbsent: [ ^ nil ].
-	^ (aString asLowercase beginsWith: 'http')
-		  ifTrue: [ aString ]
-		  ifFalse: [ base , aString ]
+	address := aString trimBoth.
+	(#( 'https://' 'http://' 'ftp://' ) anySatisfy: [ :each | address asLowercase beginsWith: each ]) ifTrue: [ ^ address ].
+	^ base isEmpty ifFalse: [ base , address ]
 ]
 
 { #category : 'writing' }

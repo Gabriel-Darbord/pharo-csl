@@ -61,6 +61,9 @@ CSLFormatTest >> testDecorationInsideATitle [
 	self
 		assert: (self write: layout of: 'beethoven' in: CSLHTMLFormat new)
 		equals: '  <div class="csl-entry"><i>On <span style="font-style:normal;">small</span> [[things]]</i></div>'.
+	self
+		assert: (self write: layout of: 'beethoven' in: CSLMarkdownFormat new)
+		equals: '*On <span style="font-style:normal;">small</span> \[\[things\]\]*'.
 	self assert: (self write: layout of: 'beethoven' in: CSLLaTeXFormat new) equals: '\textit{On \textup{small} [[things]]}'
 ]
 
@@ -119,9 +122,30 @@ CSLFormatTest >> testNumbersInMarkdownStartNoList [
 ]
 
 { #category : 'tests' }
+CSLFormatTest >> testOnlyAnAddressOfAPageIsALink [
+
+	#( 'javascript:alert(1)' ' JavaScript:alert(1)' 'data:text/html,x' 'www.example.org' ) do: [ :address |
+			self deny: ((self writeAddress: address in: CSLHTMLFormat new) includesSubstring: 'href').
+			self deny: ((self writeAddress: address in: CSLMarkdownFormat new) includesSubstring: '](').
+			self deny: ((self writeAddress: address in: CSLLaTeXFormat new) includesSubstring: 'href') ].
+	self assert:
+		((self writeAddress: 'HTTPS://example.org/a' in: CSLHTMLFormat new) includesSubstring: 'href="HTTPS://example.org/a"')
+]
+
+{ #category : 'tests' }
 CSLFormatTest >> testPlainText [
 
 	self assert: (self write: self decorations of: 'doe' in: CSLPlainTextFormat new) equals: 'a & b_c d e2'
+]
+
+{ #category : 'tests' }
+CSLFormatTest >> testSignsOfLaTeX [
+
+	| format |
+	format := CSLLaTeXFormat new.
+	self assert: (format text: 'a < b > c | d') equals: 'a \textless{} b \textgreater{} c \textbar{} d'.
+	self assert: (format text: 'a--b---c-d') equals: 'a-{}-b-{}-{}-c-d'.
+	self assert: (format link: 'x' to: 'https://example.org/a{b%20#c--d') equals: '\href{https://example.org/a\%7Bb\%20\#c--d}{x}'
 ]
 
 { #category : 'tests' }
@@ -133,5 +157,22 @@ CSLFormatTest >> write: aLayout of: anId in: aFormat [
 			             format: { aLayout }).
 	document format: aFormat.
 	document include: { anId }.
+	^ document bibliographyEntries first
+]
+
+{ #category : 'fixture' }
+CSLFormatTest >> writeAddress: anAddress in: aFormat [
+	"Answer the entry of a page with the address."
+
+	| document reference |
+	reference := CSLReference new
+		             id: 'page';
+		             at: 'URL' put: anAddress;
+		             yourself.
+	document := self documentWith:
+		            '<citation><layout><text variable="URL"/></layout></citation><bibliography><layout><text variable="URL"/></layout></bibliography>'.
+	document addReferences: { reference }.
+	document include: { 'page' }.
+	document format: aFormat.
 	^ document bibliographyEntries first
 ]

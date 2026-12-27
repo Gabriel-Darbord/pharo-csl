@@ -1,0 +1,69 @@
+name: CI
+
+# Every push to main and every pull request runs this workflow, so its gate
+# always reports. changes.yml tells whether the tests read what the change
+# touches; when they do not, they are skipped. The tests include the official
+# test suite, all styles of the CSL project and, on Pharo 14, the comparison with
+# citeproc-js. Pharo 15 runs in optional.yml.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    uses: ./.github/workflows/changes.yml
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.pharo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        smalltalk: [ Pharo64-13, Pharo64-14 ]
+    name: ${{ matrix.smalltalk }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch the files of the CSL project
+        run: |
+          scripts/fetch-data.sh "$RUNNER_TEMP/csl-data"
+          echo "CSL_DATA=$RUNNER_TEMP/csl-data" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: matrix.smalltalk == 'Pharo64-14'
+        with:
+          node-version: 24
+      # Without these texts, CSLComparisonTest is skipped.
+      - name: Write the texts of citeproc-js
+        if: matrix.smalltalk == 'Pharo64-14'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/citeproc" --ignore-scripts citeproc@2.5.0
+          NODE_PATH="$RUNNER_TEMP/citeproc/node_modules" node comparison/write_with_citeproc.js "$CSL_DATA" "$CSL_DATA/citeproc"
+      - uses: hpi-swa/setup-smalltalkCI@bd371622e26479466c994aa017a562df71b26957 # 1.6.4
+        with:
+          smalltalk-image: ${{ matrix.smalltalk }}
+      - run: smalltalkci -s ${{ matrix.smalltalk }}
+        shell: bash
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The one check to require: it passes when every job above passed, or was
+  # skipped because the change touches nothing it reads. A skipped matrix job
+  # reports under its unexpanded name, so requiring the matrix's own names
+  # would wait forever.
+  gate:
+    name: All jobs passed
+    needs: [changes, build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check every job
+        run: test "${{ needs.changes.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}" = true

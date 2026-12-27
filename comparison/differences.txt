@@ -1,0 +1,677 @@
+american-chemical-society address 1
+american-chemical-society case 14
+american-chemical-society language 3
+american-chemical-society look 3
+american-medical-association case 3
+american-medical-association look 3
+american-medical-association marks 1
+american-political-science-association case 14
+american-political-science-association language 3
+american-political-science-association look 3
+american-political-science-association order 8
+american-sociological-association case 13
+american-sociological-association language 3
+american-sociological-association look 3
+american-sociological-association order 6
+american-sociological-association quotes 2
+apa address 1
+apa case 3
+apa entry-names 2 206 207
+apa initials 2 98 221
+apa language 4
+apa order 4
+chicago-author-date address 1
+chicago-author-date case 15
+chicago-author-date language 4
+chicago-author-date no-locator+look 3 242 294 300
+chicago-notes-bibliography address 2
+chicago-notes-bibliography case 35
+chicago-notes-bibliography language 6
+chicago-notes-bibliography language+case 1
+chicago-notes-bibliography language+no-locator+look 1 c71
+chicago-notes-bibliography no-locator+look 5 c125 c182 238 290 296
+chicago-shortened-notes-bibliography address 1
+chicago-shortened-notes-bibliography case 33
+chicago-shortened-notes-bibliography case+marks 1
+chicago-shortened-notes-bibliography language 4
+chicago-shortened-notes-bibliography marks 8
+chicago-shortened-notes-bibliography no-locator+look 3 242 294 300
+elsevier-harvard address 1
+elsevier-harvard case 1
+elsevier-harvard given-names 1 199
+elsevier-harvard language 3
+elsevier-harvard order 8
+harvard-cite-them-right address 1
+harvard-cite-them-right language 3
+harvard-cite-them-right look 3
+harvard-cite-them-right order 9
+ieee language 3
+ieee look 3
+mhra-notes case 35
+mhra-notes language 6
+mhra-notes language+case 1
+mhra-notes language+look 1
+mhra-notes look 5
+modern-language-association address 1
+modern-language-association case 18
+modern-language-association entry-names 1 207
+modern-language-association language 4
+modern-language-association look 3
+modern-language-association marks 1
+nature case 1
+nature language 3
+nature look 3
+nature quotes 2
+nlm-citation-sequence marks 1
+elsevier-with-titles address 1
+elsevier-with-titles case 4
+elsevier-with-titles language 3
+elsevier-vancouver address 1
+elsevier-vancouver case 3
+elsevier-vancouver marks 1
+springer-vancouver-brackets address 1
+springer-vancouver-brackets marks 1
+springer-basic-author-date address 1
+springer-basic-author-date empty 2
+springer-basic-author-date letter-order 4 c39 c65 177 178
+springer-basic-author-date marks 19
+springer-basic-author-date order 7
+springer-basic-brackets address 1
+springer-basic-brackets marks 9
+springer-socpsych-author-date address 1
+springer-socpsych-author-date case 1
+springer-socpsych-author-date language 3
+springer-socpsych-author-date look 4
+springer-socpsych-author-date order 8
+springer-socpsych-author-date sort-names 2 103 104
+taylor-and-francis-chicago-author-date address 1
+taylor-and-francis-chicago-author-date case 15
+taylor-and-francis-chicago-author-date language 4
+taylor-and-francis-chicago-author-date no-locator+look 3 242 294 300
+springer-mathphys-brackets address 1
+springer-mathphys-brackets language 3
+springer-mathphys-brackets year-parts 2 80 166
+multidisciplinary-digital-publishing-institute case 13
+multidisciplinary-digital-publishing-institute language 3
+multidisciplinary-digital-publishing-institute look 3
+nlm-citation-sequence-superscript marks 1
+karger-journals marks 1
+institute-of-physics-numeric look 3
+thieme-german marks 1
+thieme-german quotes 2
+mary-ann-liebert-vancouver case 11
+mary-ann-liebert-vancouver marks 1
+biomed-central address 1
+biomed-central marks 7
+taylor-and-francis-national-library-of-medicine marks 1
+springer-fachzeitschriften-medizin-psychologie address 1
+springer-fachzeitschriften-medizin-psychologie marks 1
+springer-fachzeitschriften-medizin-psychologie quotes 2
+springer-humanities-author-date address 1
+springer-humanities-author-date language 3
+springer-humanities-author-date look 3
+bmj marks 1
+bmj quotes 2
+landes-bioscience-journals marks 1
+taylor-and-francis-council-of-science-editors-author-date address 1
+taylor-and-francis-council-of-science-editors-author-date marks 1
+frontiers language 3
+frontiers look 3
+frontiers order 8
+springer-physics-brackets case 8
+springer-physics-brackets language 3
+baishideng-publishing-group marks 1
+baishideng-publishing-group quotes 2
+royal-society-of-chemistry case 3
+royal-society-of-chemistry language 3
+royal-society-of-chemistry look 3
+royal-society-of-chemistry marks 3
+association-for-computing-machinery address 1
+association-for-computing-machinery language 3
+copernicus-publications address 1
+copernicus-publications language 3
+copernicus-publications order 5
+springer-socpsych-brackets address 1
+springer-socpsych-brackets case 1
+springer-socpsych-brackets language 3
+springer-socpsych-brackets look 4
+american-society-of-civil-engineers address 1
+american-society-of-civil-engineers language 3
+american-society-of-civil-engineers look 3
+american-society-of-civil-engineers order 8
+cell address 1
+cell language 3
+begell-house-chicago-author-date case 14
+begell-house-chicago-author-date language 3
+begell-house-chicago-author-date look 3
+springer-mathphys-author-date address 1
+springer-mathphys-author-date empty 6
+springer-mathphys-author-date language 3
+springer-mathphys-author-date year-parts 25 67 68 87 88 130 131 177 178 254 255 269 270 272 273 274 281 282 286 287 289 290 291 292 293 294
+pensoft-journals address 1
+pensoft-journals cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+springer-vancouver-author-date empty 6
+nature-publishing-group-vancouver marks 1
+nature-publishing-group-vancouver quotes 2
+nlm-citation-sequence-brackets marks 1
+future-medicine quotes 2
+african-online-scientific-information-systems-harvard case 1
+african-online-scientific-information-systems-harvard language 3
+african-online-scientific-information-systems-harvard look 4
+african-online-scientific-information-systems-harvard match 73 1 2 4 10 11 18 20 34 38 42 44 47 48 50 51 55 56 59 60 65 66 72 73 80 90 91 98 99 101 105 106 115 117 128 131 137 142 146 147 152 161 163 165 176 177 181 183 190 193 195 196 199 201 202 205 209 211 215 217 218 220 222 225 228 230 231 245 248 253 254 256 257 258
+american-society-of-mechanical-engineers address 1
+american-society-of-mechanical-engineers case 14
+american-society-of-mechanical-engineers language 3
+the-institution-of-engineering-and-technology language 3
+thomson-reuters-legal-tax-and-accounting-australia ambiguous 5 c158 c159 c160 c161 c194
+thomson-reuters-legal-tax-and-accounting-australia case 12
+aims-press look 3
+aims-press marks 1
+aims-press quotes 2
+american-geophysical-union address 1
+american-geophysical-union case 2
+american-geophysical-union language 3
+american-geophysical-union look 4
+american-geophysical-union order 8
+american-geophysical-union sort-names 2 103 104
+bristol-university-press language 3
+bristol-university-press look 4
+bristol-university-press marks 1
+bristol-university-press order 8
+mary-ann-liebert-harvard case 14
+mary-ann-liebert-harvard cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+mary-ann-liebert-harvard marks 3
+american-society-for-microbiology marks 1
+annual-reviews-author-date case 2
+annual-reviews-author-date case+marks 1
+annual-reviews-author-date marks 36
+annual-reviews-author-date order 8
+annual-reviews-author-date short-address 2 192 296
+american-institute-of-physics case 6
+american-institute-of-physics language 3
+current-opinion look 3
+current-opinion marks 1
+elsevier-without-titles case 9
+elsevier-without-titles language 3
+trends-journals language 3
+trends-journals look 3
+annual-reviews short-address 2 85 299
+frontiers-medical-journals look 3
+frontiers-medical-journals marks 27
+american-physics-society case 12
+american-physics-society language 3
+american-physics-society look 1
+american-meteorological-society address 1
+american-meteorological-society empty 2
+american-meteorological-society language 3
+american-meteorological-society look 3
+american-meteorological-society marks 18
+american-meteorological-society quotes 2
+american-physiological-society look 3
+american-physiological-society marks 1
+elsevier-vancouver-author-date address 1
+elsevier-vancouver-author-date case 3
+elsevier-vancouver-author-date marks 1
+elsevier-vancouver-author-date order 8
+institute-for-operations-research-and-the-management-sciences address 1
+institute-for-operations-research-and-the-management-sciences initials 1 256
+institute-for-operations-research-and-the-management-sciences look 3
+institute-for-operations-research-and-the-management-sciences order 8
+nlm-citation-sequence-superscript-brackets-year-only marks 1
+african-online-scientific-information-systems-vancouver marks 1
+african-online-scientific-information-systems-vancouver quotes 2
+cse-name-year address 1
+cse-name-year marks 1
+american-association-for-cancer-research marks 1
+sage-vancouver look 3
+sage-vancouver marks 1
+sage-vancouver quotes 2
+spie-journals case 1
+spie-journals language 3
+canadian-journal-of-fisheries-and-aquatic-sciences case 1
+canadian-journal-of-fisheries-and-aquatic-sciences language 3
+canadian-journal-of-fisheries-and-aquatic-sciences order 8
+entomological-society-of-america address 1
+entomological-society-of-america case 5
+entomological-society-of-america order 8
+integrated-science-publishing-journals case 1
+integrated-science-publishing-journals language 3
+integrated-science-publishing-journals look 5
+international-union-of-crystallography case 3
+international-union-of-crystallography label 30 3 4 6 22 61 73 74 80 109 110 126 145 151 156 160 166 175 179 180 202 214 233 236 240 242 245 250 255 287 291
+international-union-of-crystallography language 3
+the-geological-society-of-london address 1
+the-geological-society-of-london case 4
+the-geological-society-of-london language 3
+the-geological-society-of-london look 3
+the-geological-society-of-london order 8
+the-geological-society-of-london quotes 2
+inter-research-science-center case 65
+inter-research-science-center case+quotes 1
+inter-research-science-center marks 1
+inter-research-science-center order 8
+inter-research-science-center quotes 1
+international-journal-of-wildland-fire address 1
+international-journal-of-wildland-fire look 3
+international-journal-of-wildland-fire marks 1
+international-journal-of-wildland-fire order 8
+international-journal-of-wildland-fire quotes 2
+mhra-author-date-publisher-place case 15
+mhra-author-date-publisher-place language 4
+mhra-author-date-publisher-place look 3
+museum-national-dhistoire-naturelle address+look 1
+museum-national-dhistoire-naturelle look 250
+museum-national-dhistoire-naturelle marks 9
+museum-national-dhistoire-naturelle order 8
+museum-national-dhistoire-naturelle quotes+look 2
+oxford-journals-scimed-author-date address 1
+oxford-journals-scimed-author-date case 7
+oxford-journals-scimed-author-date initials 2 98 221
+oxford-journals-scimed-author-date marks 1
+oxford-journals-scimed-author-date no-locator+look 3 242 294 300
+oxford-journals-scimed-author-date order 5
+oxford-journals-scimed-author-date quotes 2
+oxford-journals-scimed-author-date sort-names 2 105 106
+proceedings-of-the-royal-society-b look 3
+proceedings-of-the-royal-society-b marks 2
+proceedings-of-the-royal-society-b quotes 2
+spandidos-publications marks 1
+american-institute-of-aeronautics-and-astronautics address 1
+american-institute-of-aeronautics-and-astronautics case 13
+american-institute-of-aeronautics-and-astronautics language 3
+hainan-medical-university-journal-publisher marks 4
+hainan-medical-university-journal-publisher quotes 2
+institute-of-mathematics-and-its-applications language 3
+institute-of-mathematics-and-its-applications look 4
+institute-of-mathematics-and-its-applications order 8
+karger-journals-author-date marks 48
+medicina-clinica case 3
+medicina-clinica marks 1
+medicina-clinica quotes 2
+medicine-publishing marks 48
+medicine-publishing quotes 2
+mhra-shortened-notes-publisher-place case 34
+mhra-shortened-notes-publisher-place language 4
+mhra-shortened-notes-publisher-place look 3
+academy-of-management-perspectives address 1
+academy-of-management-perspectives case 35
+academy-of-management-perspectives entry-names 1 206
+academy-of-management-perspectives language 4
+academy-of-management-perspectives language+case 1
+academy-of-management-perspectives language+look 1
+academy-of-management-perspectives look 5
+acta-paediatrica marks 1
+acta-paediatrica match 5 42 85 128 256 299
+african-journal-of-marine-science look 3
+african-journal-of-marine-science order 8
+african-journal-of-marine-science quotes 2
+american-journal-of-botany cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+american-journal-of-botany language 3
+american-journal-of-botany look 3
+american-journal-of-botany marks 8
+american-journal-of-botany order 1
+american-journal-of-botany quotes 2
+american-medical-association-parentheses case 3
+american-medical-association-parentheses look 3
+american-medical-association-parentheses marks 1
+animal case 1
+animal given-names 1 199
+animal language 3
+animal order 9
+animal quotes 2
+anthropologie-et-societes case 253
+anthropologie-et-societes case+look 2
+anthropologie-et-societes case+spaces 1
+anthropologie-et-societes cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+anthropologie-et-societes language+case 2
+anthropologie-et-societes look 1
+anthropologie-et-societes marks 8
+anthropologie-et-societes repeated 23 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 47 49 51 53 55
+arachnologische-mitteilungen cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+art-history case 20
+art-history language 1
+art-history language+case 1
+art-history language+look 1
+art-history look 2
+associacao-nacional-de-pesquisa-e-ensino-em-transportes case 1
+associacao-nacional-de-pesquisa-e-ensino-em-transportes language 3
+associacao-nacional-de-pesquisa-e-ensino-em-transportes look 4
+associacao-nacional-de-pesquisa-e-ensino-em-transportes order 8
+associacao-nacional-de-pesquisa-e-ensino-em-transportes sort-names 2 103 104
+babes-bolyai-university-faculty-of-orthodox-theology language 6
+babes-bolyai-university-faculty-of-orthodox-theology language+look 1
+babes-bolyai-university-faculty-of-orthodox-theology look 5
+babes-bolyai-university-faculty-of-orthodox-theology quotes 4
+biochemistry-and-molecular-biology-education case 6
+biochemistry-and-molecular-biology-education language 3
+biochemistry-and-molecular-biology-education look 3
+biochemistry-and-molecular-biology-education quotes 1
+biotropica case 1
+biotropica cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+biotropica entry-names 2 224 225
+biotropica language 3
+biotropica look 5
+british-journal-of-haematology language 3
+british-journal-of-haematology look 3
+british-journal-of-haematology quotes 2
+cahiers-du-centre-gustave-glotz case 22
+cahiers-du-centre-gustave-glotz et-al 4 49 152 172 191
+cahiers-du-centre-gustave-glotz language 3
+cahiers-du-centre-gustave-glotz marks 3 279 283 296
+cahiers-du-centre-gustave-glotz spaces 6
+cancer-translational-medicine case 2
+cancer-translational-medicine look 3
+cancer-translational-medicine marks 1
+chicago-author-date-access-dates address 1
+chicago-author-date-access-dates case 15
+chicago-author-date-access-dates language 4
+chicago-author-date-access-dates no-locator+look 3 242 294 300
+chicago-notes-bibliography-classic-no-url case 35
+chicago-notes-bibliography-classic-no-url entry-names 1 203
+chicago-notes-bibliography-classic-no-url language 6
+chicago-notes-bibliography-classic-no-url language+case 1
+chicago-notes-bibliography-classic-no-url language+no-locator+look 1 c71
+chicago-notes-bibliography-classic-no-url no-locator+look 5 c125 c182 238 290 296
+chicago-shortened-notes-bibliography-access-dates address 1
+chicago-shortened-notes-bibliography-access-dates case 33
+chicago-shortened-notes-bibliography-access-dates case+marks 1
+chicago-shortened-notes-bibliography-access-dates language 4
+chicago-shortened-notes-bibliography-access-dates marks 8
+chicago-shortened-notes-bibliography-access-dates no-locator+look 3 242 294 300
+china-national-standard-gb-t-7714-2025-numeric initials 2 169 255
+clinical-infectious-diseases marks 1
+clinical-infectious-diseases quotes 2
+comparativ language 3
+comparativ quotes 2
+crustaceana address+case 1
+crustaceana case 283
+crustaceana cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+crustaceana language+case 3
+crustaceana marks 8
+czech-journal-of-international-relations address 1
+czech-journal-of-international-relations case 13
+czech-journal-of-international-relations cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+czech-journal-of-international-relations entry-names 2 224 225
+czech-journal-of-international-relations et-al 27 7 71 90 96 106 112 113 120 125 187 194 199 208 217 219 226 230 238 242 243 256 258 265 274 283 289 293
+czech-journal-of-international-relations language 2
+czech-journal-of-international-relations language+et-al 1 201
+czech-journal-of-international-relations look 3
+czech-journal-of-international-relations marks 8
+digital-humanities-im-deutschsprachigen-raum case 43
+digital-humanities-im-deutschsprachigen-raum empty 2
+digital-humanities-im-deutschsprachigen-raum language 3
+digital-humanities-im-deutschsprachigen-raum look 14
+digital-humanities-im-deutschsprachigen-raum marks 18
+digital-humanities-im-deutschsprachigen-raum quotes 2
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques case 2
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques language 6
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques language+look 1
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques look 4
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques marks 44
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques order 4
+ecole-pratique-des-hautes-etudes-sciences-historiques-et-philologiques spaces 2
+elsevier-vancouver-author-date-alphabetical address 1
+elsevier-vancouver-author-date-alphabetical case 3
+elsevier-vancouver-author-date-alphabetical marks 1
+elsevier-vancouver-author-date-alphabetical order 8
+environmental-and-engineering-geoscience case 1
+environmental-and-engineering-geoscience language 3
+environmental-and-engineering-geoscience look 50
+environmental-and-engineering-geoscience marks 6
+ethnobiology-letters case 14
+ethnobiology-letters language 3
+ethnobiology-letters marks 34
+ethnobiology-letters order 7 c32 c52 c112 c138 c164 c169 c195
+ethnobiology-letters order+marks 1 c86
+european-journal-of-lipid-science-and-technology case 13
+european-journal-of-lipid-science-and-technology language 3
+evolutionary-ecology-research language 3
+evolutionary-ecology-research order 9
+fine-focus short-address 2 192 296
+freie-hochschule-stuttgart language 3
+freie-hochschule-stuttgart look 4
+freie-hochschule-stuttgart order 8
+freie-hochschule-stuttgart quotes 2
+gayana-botanica address 1
+gayana-botanica case 22
+gayana-botanica language 3
+gayana-botanica marks 9
+gayana-botanica order 8
+geriatrics-and-gerontology-international marks 1
+harvard-pontificia-universidad-catolica-del-ecuador case 2
+harvard-pontificia-universidad-catolica-del-ecuador entry-names 2 205 206
+harvard-pontificia-universidad-catolica-del-ecuador language 3
+harvard-pontificia-universidad-catolica-del-ecuador look 4
+harvard-pontificia-universidad-catolica-del-ecuador order 8
+harvard-pontificia-universidad-catolica-del-ecuador quotes 2
+harvard-pontificia-universidad-catolica-del-ecuador term-form 5 59 85 107 192 296
+harvard-york-st-john-university given-names 16 c6 c8 c12 c13 c34 c37 c39 c52 c65 c72 c125 c128 c143 c156 c190 c193
+harvard-york-st-john-university given-names+order 1 c182
+harvard-york-st-john-university language 3
+harvard-york-st-john-university look 3
+harvard-york-st-john-university order 7
+harvard-york-st-john-university quotes 2
+hiob-ludolf-centre-for-ethiopian-studies-with-url-doi given-names 1 199
+hiob-ludolf-centre-for-ethiopian-studies-with-url-doi language 3
+hiob-ludolf-centre-for-ethiopian-studies-with-url-doi look 4
+hiob-ludolf-centre-for-ethiopian-studies-with-url-doi order 8
+human-molecular-genetics language 3
+human-molecular-genetics look 3
+imperial-college-london-author-date cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+imperial-college-london-author-date language 3
+imperial-college-london-author-date look 4
+imperial-college-london-author-date marks 9
+imperial-college-london-author-date quotes 2
+institut-francais-darcheologie-orientale-arab-studies given-names 19 c8 c34 c37 c39 c47 c50 c60 c143 c182 c190 c193 51 90 91 114 121 163 213 287
+institut-francais-darcheologie-orientale-arab-studies language 3
+institut-francais-darcheologie-orientale-arab-studies quotes 2
+institut-francais-darcheologie-orientale-arab-studies sort-names 2 103 104
+international-affairs address 1
+international-affairs language 3
+international-affairs twice 13 c7 c10 c33 c36 c62 c72 c88 c98 c124 c150 c153 c176 c179
+investigative-radiology look 3
+iso690-note-cs language 3
+iso690-note-cs language+look 1
+iso690-note-cs look 2
+iso690-note-cs quotes 2
+iso690-note-cs spaces 1
+jbi-evidence-synthesis look 3
+jbi-evidence-synthesis marks 61
+journal-of-aoac-international display 294 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300
+journal-of-aoac-international display+look 3 102 188 274
+journal-of-aoac-international language+display 3 17 103 146
+journal-of-cellular-biochemistry case 1
+journal-of-cellular-biochemistry marks 1
+journal-of-cellular-biochemistry order 8
+journal-of-early-christian-studies case 22
+journal-of-early-christian-studies language 1
+journal-of-early-christian-studies language+case 1
+journal-of-early-christian-studies language+look 1
+journal-of-early-christian-studies look 2
+journal-of-human-nutrition-and-dietetics case 2
+journal-of-human-nutrition-and-dietetics marks 1
+journal-of-human-nutrition-and-dietetics quotes 2
+journal-of-lithic-studies given-names 1 219
+journal-of-lithic-studies language 3
+journal-of-lithic-studies look 3
+journal-of-neuroimaging case 2
+journal-of-neuroimaging marks 1
+journal-of-plant-protection-research address 1
+journal-of-plant-protection-research cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+journal-of-plant-protection-research language 3
+journal-of-plant-protection-research look 4
+journal-of-plant-protection-research marks 2
+journal-of-social-philosophy entry-names 1 225
+journal-of-social-philosophy label 117 c3 c4 c5 c7 c10 c12 c16 c17 c18 c20 c23 c25 c29 c30 c31 c33 c36 c38 c42 c43 c44 c46 c49 c51 c55 c56 c57 c59 c62 c64 c68 c69 c70 c72 c75 c77 c81 c82 c83 c88 c90 c94 c95 c96 c98 c101 c103 c107 c108 c109 c111 c114 c120 c121 c122 c124 c127 c129 c133 c134 c135 c137 c140 c142 c146 c147 c148 c150 c153 c155 c159 c160 c161 c163 c166 c168 c172 c173 c174 c176 c179 c181 c185 c186 c187 c189 c192 c194 1 2 4 24 50 65 99 110 116 139 140 156 170 176 181 185 191 200 204 221 231 247 250 253 255 258 267 289 293
+journal-of-social-philosophy label+repeated 1 47
+journal-of-social-philosophy language 3
+journal-of-social-philosophy look 3
+journal-of-social-philosophy marks 3
+journal-of-social-philosophy repeated 22 11 13 15 17 19 21 23 25 27 29 31 33 35 37 39 41 43 45 49 51 53 55
+journal-of-the-association-of-environmental-and-resource-economists language 3
+journal-of-the-association-of-environmental-and-resource-economists look 3
+journal-of-the-association-of-environmental-and-resource-economists marks 18
+journal-of-vestibular-research case 4
+journal-of-vestibular-research language 3
+journal-of-vestibular-research look 3
+journal-of-vestibular-research marks 1
+klinische-padiatrie marks 1
+klinische-padiatrie quotes 2
+lauterbornia case 4
+lauterbornia language 3
+lauterbornia marks 22
+lauterbornia order 6
+lauterbornia quotes 2
+lauterbornia sort-names 2 87 88
+liver-international look 3
+liver-international marks 1
+mastozoologia-neotropical address 1
+mastozoologia-neotropical language 3
+mastozoologia-neotropical order 8
+mercatus-center case 13
+mercatus-center language 1
+mercatus-center language+case 1
+mercatus-center language+look 1
+mercatus-center look 2
+microcirculation marks 91
+molecular-plant-pathology address 1
+molecular-plant-pathology language 3
+molecular-plant-pathology look 3
+national-university-of-singapore-department-of-geography-harvard given-names 1 199
+national-university-of-singapore-department-of-geography-harvard language 3
+national-university-of-singapore-department-of-geography-harvard look 3
+national-university-of-singapore-department-of-geography-harvard order 9
+neuroreport look 3
+neuroreport marks 2
+new-zealand-journal-of-history case 28
+new-zealand-journal-of-history entry-names 2 205 206
+new-zealand-journal-of-history language 4
+new-zealand-journal-of-history language+case 1
+new-zealand-journal-of-history language+look 1
+new-zealand-journal-of-history look 5
+nueva-norma-estudios-de-la-humanidad address 1
+nueva-norma-estudios-de-la-humanidad case 1
+nueva-norma-estudios-de-la-humanidad language 3
+nueva-norma-estudios-de-la-humanidad look 4
+nueva-norma-estudios-de-la-humanidad order 8
+opuscula address 1
+opuscula language 3
+opuscula look 4
+opuscula marks 1
+oxford-journals-scimed-numeric-superscript address 1
+oxford-journals-scimed-numeric-superscript case 6
+oxford-journals-scimed-numeric-superscript initials 2 169 255
+oxford-journals-scimed-numeric-superscript marks 1
+oxford-journals-scimed-numeric-superscript no-locator+look 3 102 188 274
+oxford-journals-scimed-numeric-superscript quotes 2
+photosynthetica empty 6
+photosynthetica language 3
+photosynthetica marks 14
+photosynthetica order 5
+politique-europeenne case 4
+politique-europeenne look 3
+politique-europeenne marks 2
+politique-europeenne order 19
+preventive-nutrition-and-food-science address 1
+preventive-nutrition-and-food-science case 3
+preventive-nutrition-and-food-science marks 1
+preventive-nutrition-and-food-science order 8
+radiation-protection-dosimetry language 3
+radiation-protection-dosimetry look 3
+respirology address 1
+respirology look 3
+respirology marks 1
+respirology quotes 2
+revista-portuguesa-de-arqueologia escape 256 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 20 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 45 46 47 48 49 50 51 52 53 54 56 58 60 61 62 63 64 65 66 67 68 70 71 72 73 74 75 76 77 78 79 80 83 84 86 87 88 89 90 91 92 94 95 96 97 98 100 102 103 104 105 106 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 128 129 133 134 135 136 137 138 139 140 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 177 178 179 180 181 182 185 186 187 188 189 190 191 193 194 196 197 198 199 200 201 202 203 205 206 209 210 211 212 213 214 216 218 219 220 221 222 223 224 225 226 227 228 229 230 231 233 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 268 269 270 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 295 297 298 299 300
+revista-portuguesa-de-arqueologia language+escape 3 82 176 204
+revista-portuguesa-de-arqueologia order 8
+ritid address 2
+ritid case 27
+ritid entry-names 2 205 206
+ritid group 15 c2 c15 c28 c41 c54 c67 c80 c93 c106 c119 c132 c145 c158 c171 c184
+ritid language 5
+ritid language+case 1
+ritid language+look 1
+ritid look 5
+ritid quotes 4
+ritid twice 45 c3 c4 c5 c16 c17 c18 c29 c30 c31 c42 c43 c44 c55 c56 c57 c68 c69 c70 c81 c82 c83 c94 c95 c96 c107 c108 c109 c120 c121 c122 c133 c134 c135 c146 c147 c148 c159 c160 c161 c172 c173 c174 c185 c186 c187
+schweizerische-zeitschrift-fur-geschichte language 8
+sexual-health case 2
+sexual-health look 3
+sexual-health marks 1
+society-of-automotive-engineers-technical-papers-numeric case 3
+society-of-automotive-engineers-technical-papers-numeric language 3
+society-of-automotive-engineers-technical-papers-numeric look 3
+soziologie language 3
+soziologie order 8
+soziologie quotes 2
+soziologie sort-names 2 103 104
+steel-research-international case 3
+steel-research-international language 3
+steel-research-international marks 6
+survey-of-ophthalmology marks 1
+survey-of-ophthalmology old-years 74 c13 c19 c26 c32 c52 c53 c54 c55 c56 c57 c59 c60 c63 c73 c75 c78 c84 c86 c89 c104 c110 c112 c115 c125 c138 c140 c141 c153 c162 c164 c169 c192 c195 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294
+technische-universitat-dresden-betriebswirtschaftslehre-marketing address 1
+technische-universitat-dresden-betriebswirtschaftslehre-marketing case 47
+technische-universitat-dresden-betriebswirtschaftslehre-marketing cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+technische-universitat-dresden-betriebswirtschaftslehre-marketing given-names 1 219
+technische-universitat-dresden-betriebswirtschaftslehre-marketing language 3
+technische-universitat-dresden-betriebswirtschaftslehre-marketing marks 8
+the-american-journal-of-cardiology look 3
+the-american-journal-of-cardiology marks 1
+the-cancer-journal quotes 2
+the-journal-of-comparative-neurology cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+the-journal-of-comparative-neurology marks 9
+the-journal-of-transport-history case 3
+the-journal-of-transport-history language 5
+the-journal-of-transport-history language+look 1
+the-journal-of-transport-history look 5
+the-rockefeller-university-press language 3
+the-rockefeller-university-press look 3
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note case 46
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note entry-names 2 205 206
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note label 4 c26 c169 52 274
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note language 2
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note language+case 1
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note language+look 1
+uludag-universitesi-sosyal-bilimler-enstitusu-ilahiyat-fakultesi-full-note look 5
+universidade-federal-de-goias-faculdade-de-ciencias-e-tecnologia-abnt entry-names 1 207
+universidade-federal-de-goias-faculdade-de-ciencias-e-tecnologia-abnt language 3
+universidade-federal-de-goias-faculdade-de-ciencias-e-tecnologia-abnt marks 1
+universidade-federal-de-goias-faculdade-de-ciencias-e-tecnologia-abnt order 8
+universidade-federal-de-goias-faculdade-de-ciencias-e-tecnologia-abnt sort-names 2 104 105
+universitat-graz-geographie address 1
+universitat-graz-geographie cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+universitat-graz-geographie language 3
+universite-de-sherbrooke-histoire language 7
+universite-de-sherbrooke-histoire spaces 10
+university-of-new-south-wales-notes case 2
+university-of-new-south-wales-notes entry-names 1 206
+university-of-new-south-wales-notes language 2
+university-of-new-south-wales-notes language+look 1
+university-of-new-south-wales-notes language+marks 3
+university-of-new-south-wales-notes look 2
+university-of-new-south-wales-notes marks 244
+university-of-new-south-wales-notes marks+look 3
+urban-habitats cite-group 9 c26 c32 c52 c86 c112 c138 c164 c169 c195
+urban-habitats language 3
+urban-habitats look 3
+urban-habitats marks 9
+vita-latina case 6
+vita-latina case+spaces 1
+vita-latina entry-names 2 177 178
+vita-latina language 1
+vita-latina language+look 3
+vita-latina look 25
+vita-latina look+spaces 11
+vita-latina order 1
+vita-latina spaces 248
+wirtschaftsuniversitat-wien-abteilung-fur-bildungswissenschaft case 43
+wirtschaftsuniversitat-wien-abteilung-fur-bildungswissenschaft cite-group 8 c26 c32 c86 c112 c138 c164 c169 c195
+wirtschaftsuniversitat-wien-abteilung-fur-bildungswissenschaft language 3
+wirtschaftsuniversitat-wien-abteilung-fur-bildungswissenschaft marks 12
+wirtschaftsuniversitat-wien-abteilung-fur-bildungswissenschaft quotes 2
+zeitschrift-fur-die-geschichte-des-oberrheins case 13
+zeitschrift-fur-die-geschichte-des-oberrheins language 3
+zeitschrift-fur-die-geschichte-des-oberrheins language+case 1
+zeitschrift-fur-die-geschichte-des-oberrheins quotes 2

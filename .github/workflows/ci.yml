@@ -45,7 +45,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/citeproc" --ignore-scripts citeproc@2.5.0
           NODE_PATH="$RUNNER_TEMP/citeproc/node_modules" node comparison/write_with_citeproc.js "$CSL_DATA" "$CSL_DATA/citeproc"
-      - uses: hpi-swa/setup-smalltalkCI@bd371622e26479466c994aa017a562df71b26957 # 1.6.4
+      - uses: hpi-swa/setup-smalltalkCI@64c789f2cac8fd933a36ec4f2d6c0b4ee1ca6452 # 1.6.6
         with:
           smalltalk-image: ${{ matrix.smalltalk }}
       - run: smalltalkci -s ${{ matrix.smalltalk }}
